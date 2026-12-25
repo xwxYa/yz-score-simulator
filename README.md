@@ -7,7 +7,9 @@
 
 ## 单文件网页版
 
-直接双击打开 `index.html`，或部署到 GitHub Pages / Cloudflare Pages 后访问。
+在线访问：https://xwxya.github.io/yz-score-simulator/
+
+或本地双击打开 `index.html`，亦可自行部署到 GitHub Pages / Cloudflare Pages。
 
 页面前台不放多余按钮，打开本地配置面板的隐藏入口：
 
