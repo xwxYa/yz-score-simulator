@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "研招网本地界面演示助手（开源版）",
+  "version": "1.0.0",
+  "description": "纯本地前端 DOM 演示工具：在研招网成绩查询页启用自定义演示数据，不修改服务器、不上传任何隐私。",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "研招网本地演示配置"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://yz.chsi.com.cn/apply/cjcx*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}

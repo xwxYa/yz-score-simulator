@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>全国硕士研究生招生考试部分考生初试成绩查询系统</title>
+  <link rel="shortcut icon" type="image/x-icon" href="https://t2.chei.com.cn/yz/favicon.ico" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      height: 100%;
+      background: #ffffff;
+      color: #2b2e33;
+      font-family: "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: #1887e0; text-decoration: none; cursor: pointer; }
+    a:hover { text-decoration: underline; }
+    .hidden { display: none !important; }
+
+    .main-wrapper-org {
+      min-height: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================= 官方 PC 顶部二级导航（精确 48px / 1180px） ================= */
+    .top-nav-wrapper {
+      width: 100%;
+      height: 48px;
+      line-height: 48px;
+      background: #ffffff;
+      font-size: 14px;
+      box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+      position: relative;
+      z-index: 100;
+    }
+    .top-nav-wrapper a { color: #2b2e33; }
+    .top-nav-wrapper a:hover { color: #1887e0; font-weight: 700; text-decoration: none; }
+    .top-nav {
+      width: 1180px;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+    }
+    .top-nav-list {
+      flex: 1;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .top-nav-home {
+      display: inline-flex;
+      align-items: center;
+      width: 98px;
+      height: 36px;
+      margin-right: 20px;
+      flex-shrink: 0;
+      background-image: url("https://t2.chei.com.cn/yz/assets/images/logo-min.png");
+      background-image: -webkit-image-set(
+        url("https://t2.chei.com.cn/yz/assets/images/logo-min.png") 1x,
+        url("https://t4.chei.com.cn/yz/assets/images/logo-min2x.png") 2x
+      );
+      background-repeat: no-repeat;
+      background-position: center left;
+      background-size: 98px auto;
+    }
+    .top-nav-home.fallback-logo {
+      background-image: none;
+      width: auto;
+      font-size: 18px;
+      font-weight: 700;
+      color: #2b2e33;
+      gap: 6px;
+    }
+    .top-nav-list a.seach-toggel {
+      margin-right: 20px;
+      white-space: nowrap;
+    }
+    .top-nav-more-arrow {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-right: 1.4px solid #8d8d8d;
+      border-bottom: 1.4px solid #8d8d8d;
+      transform: rotate(45deg);
+      margin-left: 5px;
+      vertical-align: 2px;
+    }
+    .top-nav-load {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+    .info-line {
+      display: block;
+      width: 1px;
+      height: 12px;
+      background: #e8eaed;
+      margin: 0 12px;
+    }
+
+    /* ================= 官方手机端顶部栏 ================= */
+    .mobile-header {
+      display: none;
+      background: #ffffff;
+      height: 50px;
+      padding: 0 15px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #eeeeee;
+    }
+    .mobile-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #2b2e33;
+      font-size: 19px;
+      font-weight: 700;
+    }
+    .mobile-header-icons {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .mobile-header-icons svg {
+      width: 20px;
+      height: 20px;
+      stroke: #333;
+      fill: none;
+      stroke-width: 1.8;
+      cursor: pointer;
+    }
+
+    /* ================= 官方蓝色横幅（精确 200px + 官方原图兜底） ================= */
+    .yz-header-banner-wrapper {
+      background: linear-gradient(179deg, #2094f0, #1887e0 53%);
+      user-select: none;
+    }
+    .yz-header-banner-wrapper .banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      height: 200px;
+      background: url("https://t2.chei.com.cn/yz/assets/images/header-banner-2x.jpg") no-repeat top center;
+      background-size: auto 100%;
+      color: #ffffff;
+      text-shadow: 0 2px 2px rgba(0, 0, 0, 0.06);
+      text-align: center;
+      padding: 0 16px;
+    }
+    .yz-header-banner-wrapper h1 {
+      line-height: 46px;
+      font-size: 38px;
+      font-weight: 700;
+    }
+    .yz-header-banner-wrapper .ch-sub-title {
+      margin-top: 8px;
+      font-size: 16px;
+      line-height: 24px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* 手机端招生单位黄底说明条（1:1 复刻真出分截图） */
+    .mobile-notice {
+      display: none;
+      background: #faf5e4;
+      color: #5b5342;
+      padding: 12px 16px 14px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      border-bottom: 10px solid #f4f5f6;
+      white-space: pre-line;
+      word-break: break-all;
+    }
+    .mobile-form-tip, .mobile-tip-prefix { display: none; }
+    .pc-tip-prefix { display: inline; }
+
+    /* ================= 主体容器（精确 1180px 纯白底） ================= */
+    .container {
+      width: 1180px;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 24px 10px 48px;
+      flex: 1;
+    }
+
+    /* ================= 阶段 1：省市 + 910 所招生单位大厅（精确官方 wbgg + ch-table） ================= */
+    .wbgg-tab-wrapper {
+      background: #f7f9fa;
+      padding: 18px 24px;
+      margin-bottom: 20px;
+    }
+    .wbgg-ss-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+    }
+    .wbgg-ss-list li {
+      padding: 3px 10px;
+      font-size: 14px;
+      color: #2b2e33;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .wbgg-ss-list li:hover { color: #1887e0; }
+    .wbgg-ss-list li.selected { background: #1887e0; color: #ffffff; font-weight: 500; }
+
+    .wbgg-default-content {
+      border: 1px solid #e8eaed;
+      padding: 96px 0;
+      text-align: center;
+      color: #999999;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ivu-alert-info {
+      border: 1px solid #d5e8fc;
+      background-color: #eaf4fe;
+      padding: 9px 16px;
+      border-radius: 4px;
+      color: #515a6e;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+    .ivu-alert-warning {
+      border: 1px solid #ffe58f;
+      background-color: #fffbe6;
+      padding: 10px 16px;
+      border-radius: 4px;
+      color: #515a6e;
+      font-size: 13.5px;
+      margin-top: 20px;
+    }
+
+    table.ch-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    table.ch-table th {
+      background-color: #f7f8fa;
+      font-weight: 700;
+      height: 46px;
+      padding: 6px 10px;
+      text-align: left;
+      border: none;
+      border-bottom: 1px solid #e9e9e9;
+      color: #2b2e33;
+    }
+    table.ch-table th .title-highlight {
+      color: #1887e0;
+      margin-right: 4px;
+    }
+    table.ch-table td {
+      height: 46px;
+      padding: 12px 10px;
+      line-height: 20px;
+      border: none;
+      border-bottom: 1px solid #e9e9e9;
+      color: #999999;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    table.ch-table td a { color: #1787e0; }
+    .wbgg-page-tip {
+      margin-top: 16px;
+      font-size: 13px;
+      color: #8d8d8d;
+    }
+
+    /* ================= 阶段 2：官方真实查分表单页（精确复刻 t/10001.dhtml） ================= */
+    .yzwb-header {
+      height: 60px;
+      line-height: 60px;
+      border-bottom: 1px solid #d5d7db;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 400;
+      color: #2b2e33;
+    }
+    .yzwb-ksxx {
+      width: 920px;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+    .ivu-form { margin-top: 24px; }
+    .ivu-form-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 22px;
+    }
+    .ivu-form-item-label {
+      width: 220px;
+      text-align: right;
+      padding: 8px 12px 8px 0;
+      font-size: 14px;
+      color: #515a6e;
+      flex-shrink: 0;
+      line-height: 20px;
+    }
+    .ivu-form-item-label .req {
+      color: #ed4014;
+      margin-right: 4px;
+      font-family: SimSun, serif;
+    }
+    .ivu-form-item-content {
+      flex: 1;
+      position: relative;
+      line-height: 36px;
+    }
+    .large-input {
+      width: 340px;
+      max-width: 100%;
+      height: 36px;
+      padding: 4px 10px;
+      font-size: 14px;
+      color: #2b2e33;
+      background-color: #ffffff;
+      border: 1px solid #dcdee2;
+      border-radius: 4px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .large-input:focus {
+      border-color: #1887e0;
+      box-shadow: 0 0 0 2px rgba(24, 135, 224, 0.14);
+    }
+    .ivu-form-item.has-error .large-input {
+      border-color: #ed4014;
+    }
+    .ivu-form-item-error-tip {
+      font-size: 12px;
+      color: #ed4014;
+      line-height: 1.4;
+      padding-top: 4px;
+      display: none;
+    }
+    .ivu-form-item.has-error .ivu-form-item-error-tip {
+      display: block;
+    }
+    .forget-link {
+      margin-left: 10px;
+      font-size: 13.5px;
+      color: #1887e0;
+      white-space: nowrap;
+    }
+    .unit-readonly {
+      font-size: 14px;
+      color: #2b2e33;
+      line-height: 36px;
+    }
+    .ivu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding: 0 24px;
+      font-size: 14px;
+      border-radius: 4px;
+      border: 1px solid #dcdee2;
+      background: #ffffff;
+      color: #515a6e;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .ivu-btn:hover { color: #1887e0; border-color: #1887e0; }
+    .ivu-btn-primary {
+      background: #1887e0;
+      border-color: #1887e0;
+      color: #ffffff;
+      min-width: 88px;
+    }
+    .ivu-btn-primary:hover { background: #2094f0; border-color: #2094f0; color: #ffffff; }
+
+    /* ================= 阶段 3：官方精确成绩单结果页（直搬官方 CSS 类与尺寸） ================= */
+    .pc-notice-top-box {
+      margin-top: 24px;
+      border: 1px solid #e1ecf5;
+      background: #f5f9fc;
+      padding: 16px 22px;
+      border-radius: 2px;
+      display: none;
+    }
+    .result-shell.mode-top .pc-notice-top-box { display: block; }
+    .result-shell.mode-top .cjcx-bz { display: none; }
+    .result-shell.mode-top .cjxx-info-title { width: 460px; }
+    .result-shell.no-notice .pc-notice-top-box,
+    .result-shell.no-notice .cjcx-bz { display: none !important; }
+    .result-shell.no-notice .cjxx-info-title { width: 460px; }
+    .result-shell.no-notice .cjcx-back-wrap { padding-left: 0; text-align: center; }
+
+    .cjcx-box {
+      margin-top: 24px;
+      margin-bottom: 20px;
+      border: 1px solid #e5e5e5;
+      padding: 40px 82px;
+      position: relative;
+      background-color: #ffffff;
+      background-repeat: repeat;
+    }
+    .cjxx-info {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .cjxx-info tr { height: 36px; }
+    .cjxx-info tr.cjxx-info-cut { height: 15px; }
+    .cjxx-info-title {
+      text-align: right;
+      width: 410px;
+      color: #999999;
+      font-weight: 400;
+      vertical-align: top;
+      white-space: nowrap;
+      padding-top: 6px;
+    }
+    .cjxx-info-content {
+      text-align: left;
+      padding-left: 10px;
+      padding-top: 6px;
+      vertical-align: top;
+      word-break: break-all;
+      color: #2b2e33;
+    }
+    .cjcx-bz {
+      position: absolute;
+      width: 300px;
+      padding: 25px;
+      top: 48px;
+      right: 110px;
+      background: #f7f9fa;
+    }
+    .cjcx-bz-title {
+      font-size: 16px;
+      line-height: 1;
+      margin-bottom: 15px;
+      font-weight: 400;
+      color: #666666;
+    }
+    .cjcx-bz-content {
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: #666666;
+      word-break: break-all;
+      white-space: pre-line;
+    }
+    .cjcx-back-wrap {
+      margin-top: 24px;
+      padding-left: 340px;
+    }
+    .result-shell.mode-top .cjcx-back-wrap {
+      padding-left: 0;
+      text-align: center;
+    }
+    .cjcx-tip {
+      margin-top: 20px;
+      margin-bottom: 24px;
+      color: #999999;
+      font-size: 13.5px;
+    }
+
+    /* ================= 官方深黑灰页脚（精确 #282828 / 198px） ================= */
+    .footer-wrapper {
+      line-height: 30px;
+      background: #282828;
+      color: #ababab;
+      font-size: 12px;
+      width: 100%;
+    }
+    .footer-wrapper a { color: #ababab; }
+    .footer-wrapper a:hover { text-decoration: underline; }
+    .footer-wrapper .footer {
+      position: relative;
+      width: 1180px;
+      max-width: 100%;
+      height: 198px;
+      margin: 0 auto;
+    }
+    .footer-wrapper .footer-list {
+      position: absolute;
+      top: 32px;
+      left: 10px;
+    }
+    .footer-wrapper .footer-list a { margin-right: 15px; }
+    .footer-wrapper .footer-units {
+      position: absolute;
+      top: 75px;
+      left: 10px;
+    }
+    .footer-wrapper .footer-media {
+      position: absolute;
+      top: 32px;
+      right: 10px;
+    }
+    .footer-wrapper .footer-media a { margin-left: 24px; }
+    .footer-wrapper .footer-msg {
+      position: absolute;
+      top: 75px;
+      right: 10px;
+      text-align: right;
+    }
+
+    /* ================= 官方五竖条加载遮罩 ================= */
+    .loading-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.72);
+      z-index: 950;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .loading-mask.show { display: flex; }
+    .spinner { width: 44px; height: 34px; display: flex; justify-content: space-between; }
+    .spinner span { width: 5px; height: 100%; background: #1887e0; animation: stretch 1.1s infinite ease-in-out; }
+    .spinner span:nth-child(2) { animation-delay: -1.0s; }
+    .spinner span:nth-child(3) { animation-delay: -0.9s; }
+    .spinner span:nth-child(4) { animation-delay: -0.8s; }
+    .spinner span:nth-child(5) { animation-delay: -0.7s; }
+    @keyframes stretch { 0%, 40%, 100% { transform: scaleY(0.4); } 20% { transform: scaleY(1.0); } }
+
+    /* ================= 隐蔽设置弹窗（Shift+L / Ctrl+E / 双击蓝条 / 点击用户中心） ================= */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-mask.open { display: flex; }
+    .modal-box {
+      width: 660px;
+      max-width: 100%;
+      max-height: 90vh;
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 15px 20px;
+      border-bottom: 1px solid #eceef0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head h3 { font-size: 15.5px; font-weight: 700; color: #2b2e33; }
+    .modal-head .sub { font-size: 12px; color: #8d8d8d; margin-top: 2px; }
+    .modal-close { background: none; border: none; font-size: 22px; color: #888; cursor: pointer; padding: 2px 6px; }
+    .modal-body { flex: 1; overflow-y: auto; padding: 14px 20px 20px; }
+    .m-tip {
+      background: #f3f8fe;
+      border: 1px solid #d9e9fc;
+      color: #325a87;
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      line-height: 1.55;
+    }
+    .m-sec {
+      font-size: 13px;
+      font-weight: 700;
+      color: #2b2e33;
+      margin: 12px 0 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .m-sec span.hint { font-size: 11.5px; font-weight: 400; color: #8d8d8d; }
+    .m-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
+    .m-fg { margin-bottom: 8px; }
+    .m-fg label { display: block; font-size: 12px; color: #555; margin-bottom: 4px; }
+    .m-fg input, .m-fg textarea, .m-fg select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid #d5d9df;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #222;
+      outline: none;
+      font-family: inherit;
+    }
+    .m-fg input:focus, .m-fg textarea:focus, .m-fg select:focus { border-color: #1887e0; }
+    .total-banner {
+      background: #eef5fc;
+      border-radius: 4px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .total-banner b { color: #1887e0; font-size: 16px; }
+    .course-row {
+      display: grid;
+      grid-template-columns: 64px 72px 1fr 72px 32px;
+      gap: 6px;
+      margin-bottom: 6px;
+      align-items: center;
+    }
+    .course-row input { padding: 6px 8px; border: 1px solid #d5d9df; border-radius: 4px; font-size: 13px; }
+    .course-row button { height: 30px; border: 1px solid #e5e7eb; background: #fff; color: #888; border-radius: 4px; cursor: pointer; }
+    .course-row button:hover { color: #ed4014; border-color: #f3c4c0; }
+    .m-check { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #444; margin: 8px 0; cursor: pointer; }
+    .modal-foot {
+      padding: 12px 20px;
+      border-top: 1px solid #eceef0;
+      background: #fafbfc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .modal-foot-l, .modal-foot-r { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .toast-tip {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(43, 46, 51, 0.92);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 4px;
+      font-size: 13px;
+      z-index: 1500;
+      display: none;
+    }
+    .toast-tip.show { display: block; }
+
+    /* ================= 手机端 1:1 官方正版适配 ================= */
+    @media (max-width: 768px) {
+      .top-nav-wrapper, .footer-wrapper, .yz-header-banner-wrapper .ch-sub-title, .cjcx-bz, .pc-notice-top-box { display: none !important; }
+      .mobile-header { display: flex; }
+      .yz-header-banner-wrapper { background: #1887e0; }
+      .yz-header-banner-wrapper .banner { height: auto; padding: 15px 14px; background: none; }
+      .yz-header-banner-wrapper h1 { font-size: 17px; line-height: 24px; font-weight: 500; }
+      .mobile-notice { display: block; }
+      .container { padding: 0; width: 100%; }
+      .wbgg-tab-wrapper { padding: 12px 14px; margin-bottom: 0; }
+      .ivu-alert-info { margin: 12px 14px; }
+      table.ch-table { display: block; }
+      table.ch-table tbody { display: block; }
+      table.ch-table tr { display: flex; flex-wrap: wrap; }
+      table.ch-table th { width: 100%; display: block; }
+      table.ch-table th:not(:first-child) { display: none; }
+      table.ch-table td { width: 100%; display: block; height: auto; padding: 12px 16px; }
+      .wbgg-page-tip { padding: 12px 16px 24px; }
+
+      .yzwb-header { font-size: 16px; height: 48px; line-height: 48px; }
+      .yzwb-ksxx { padding: 0 16px 28px; }
+      .ivu-form-item { flex-direction: column; margin-bottom: 16px; }
+      .ivu-form-item-label { width: auto; text-align: left; padding: 0 0 6px 0; }
+      .ivu-form-item-content { width: 100%; }
+      .large-input { width: 100%; height: 40px; }
+      .forget-link { display: inline-block; margin: 6px 0 0 0; }
+      .ivu-btn-primary { width: 100%; height: 42px; }
+
+      .cjcx-box { margin: 0; border: none; padding: 4px 16px 16px; }
+      .cjxx-info tr { height: auto; border-bottom: 1px solid #efefef; }
+      .cjxx-info tr.cjxx-info-cut { display: none; }
+      .cjxx-info-title { width: 112px; text-align: left; padding: 14px 8px 14px 0; font-size: 15.5px; color: #333; }
+      .cjxx-info-content { padding: 14px 0; font-size: 15.5px; color: #333; }
+      .pc-colon { display: none; }
+      .mobile-form-tip { display: block; font-size: 13px; color: #8c8c8c; line-height: 1.65; margin: 4px 0 14px; }
+      .pc-tip-prefix { display: none; }
+      .mobile-tip-prefix { display: inline; }
+      .cjcx-back-wrap, .result-shell.mode-top .cjcx-back-wrap, .result-shell.no-notice .cjcx-back-wrap { padding-left: 0; margin-top: 20px; }
+      .cjcx-tip { margin: 0; padding: 10px 16px 28px; font-size: 13px; line-height: 1.7; color: #8c8c8c; }
+      .m-grid2 { grid-template-columns: 1fr; }
+      .course-row { grid-template-columns: 52px 60px 1fr 60px 30px; }
+    }
+  </style>
+</head>
+<body class="ch-sticky">
+  <div class="main-wrapper-org">
+    <!-- 官方 PC 顶部二级导航 -->
+    <div class="top-nav-wrapper">
+      <div class="top-nav">
+        <div class="top-nav-list">
+          <a class="top-nav-home" id="pcLogoHome" title="中国研究生招生信息网">&ensp;</a>
+          <a class="seach-toggel" data-stage="directory">首页</a>
+          <a class="seach-toggel">国家政策</a>
+          <a class="seach-toggel">资讯</a>
+          <a class="seach-toggel">院校库</a>
+          <a class="seach-toggel">在线咨询</a>
+          <a class="seach-toggel">硕士目录</a>
+          <a class="seach-toggel">网报公告</a>
+          <a class="seach-toggel">统考网报</a>
+          <a class="seach-toggel" data-stage="directory">成绩查询</a>
+          <a class="seach-toggel">复试调剂</a>
+          <a class="seach-toggel">信息公开</a>
+          <a class="seach-toggel">推免服务</a>
+          <a class="seach-toggel">更多<span class="top-nav-more-arrow"></span></a>
+        </div>
+        <div class="top-nav-load">
+          <a id="pcUserTrigger">用户中心</a>
+          <span class="info-line"></span>
+          <a>注册</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 官方手机端顶栏 -->
+    <header class="mobile-header">
+      <a class="mobile-logo-wrap" data-stage="directory">
+        <svg width="28" height="20" viewBox="0 0 36 24"><path d="M18 2L2 9.5L18 17L31 10.9V18H34V9.5L18 2Z" fill="#222"/><path d="M8 14V19C8 21 12.5 22.5 18 22.5C23.5 22.5 28 21 28 19V14L18 18.8L8 14Z" fill="#444"/></svg>
+        <span>研招网</span>
+      </a>
+      <div class="mobile-header-icons">
+        <svg id="mobileUserTrigger" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path></svg>
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.5" y2="16.5"></line></svg>
+        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </div>
+    </header>
+
+    <!-- 官方蓝色横幅（双击 / Shift+L / Ctrl+E / 点用户中心 打开设置弹窗） -->
+    <div class="yz-header-banner-wrapper" id="bannerTrigger">
+      <div class="banner">
+        <h1 id="bannerTitle">2027年部分考生初试成绩查询</h1>
+        <div class="ch-sub-title">本系统所有数据均为招生单位提供，招生单位对查询结果负责解释。</div>
+      </div>
+    </div>
+
+    <!-- 手机端黄底说明条 -->
+    <div class="mobile-notice hidden" id="mobileNotice"></div>
+
+    <!-- 主体容器 -->
+    <div class="container">
+      <!-- 阶段 1：全国 31 省市 + 910 所招生单位查询大厅（1:1 官方 wbgg + ch-table） -->
+      <section id="stageDirectory" class="hidden">
+        <div class="wbgg-tab-wrapper">
+          <ul class="wbgg-ss-list" id="ssList"></ul>
+        </div>
+        <div class="wbgg-default-content" id="dirEmptyBox">
+          <svg width="54" height="54" viewBox="0 0 48 48" fill="none" stroke="#d0d4d9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="6" width="24" height="32" rx="2"></rect>
+            <line x1="14" y1="15" x2="26" y2="15"></line>
+            <line x1="14" y1="22" x2="24" y2="22"></line>
+            <circle cx="31" cy="31" r="7" fill="#ffffff" stroke="#d0d4d9"></circle>
+            <line x1="36" y1="36" x2="42" y2="42"></line>
+          </svg>
+          <span>请选择招生单位所在省市进行查询</span>
+        </div>
+        <div id="dirListWrap" class="hidden">
+          <div class="ivu-alert-info">
+            列表中显示为灰色的，代表此招生单位未设置查询方式。
+          </div>
+          <table class="ch-table" id="wbggtable">
+            <tbody id="schTableBody"></tbody>
+          </table>
+          <div class="wbgg-page-tip">注：该页面仅提供最新年度成绩查询，如有疑问，请咨询发布单位。</div>
+        </div>
+      </section>
+
+      <!-- 阶段 2：官方真实查分表单页（1:1 复刻 t/xxxxx.dhtml，表单全空不预填！） -->
+      <section id="stageQuery" class="hidden">
+        <h2 class="yzwb-header" id="queryHeaderTitle">2027年部分考生初试成绩查询</h2>
+        <div class="yzwb-ksxx">
+          <div class="ivu-alert-warning">姓名、证件号码、准考证号必填。</div>
+          <form class="ivu-form" id="queryForm" novalidate>
+            <div class="ivu-form-item" id="rowXm">
+              <label class="ivu-form-item-label" for="inpXm"><span class="req">*</span>姓名：</label>
+              <div class="ivu-form-item-content">
+                <input class="large-input" id="inpXm" type="text" maxlength="50" placeholder="请输入" autocomplete="off" />
+                <div class="ivu-form-item-error-tip">姓名不能为空</div>
+              </div>
+            </div>
+            <div class="ivu-form-item" id="rowZjhm">
+              <label class="ivu-form-item-label" for="inpZjhm"><span class="req">*</span>证件号码：</label>
+              <div class="ivu-form-item-content">
+                <input class="large-input" id="inpZjhm" type="text" maxlength="30" placeholder="请输入" autocomplete="off" />
+                <div class="ivu-form-item-error-tip">证件号码不能为空</div>
+              </div>
+            </div>
+            <div class="ivu-form-item" id="rowKsbh">
+              <label class="ivu-form-item-label" for="inpKsbh"><span class="req">*</span>准考证号：</label>
+              <div class="ivu-form-item-content">
+                <input class="large-input" id="inpKsbh" type="text" maxlength="15" placeholder="请输入" autocomplete="off" />
+                <a class="forget-link" id="forgetLink">忘记准考证号<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-left:3px;"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></a>
+                <div class="ivu-form-item-error-tip">准考证号不能为空</div>
+              </div>
+            </div>
+            <div class="ivu-form-item">
+              <label class="ivu-form-item-label"><span class="req">*</span>报考单位：</label>
+              <div class="ivu-form-item-content">
+                <p class="unit-readonly" id="queryUnitDisplay">(10001)示例大学</p>
+              </div>
+            </div>
+            <div class="ivu-form-item">
+              <label class="ivu-form-item-label"></label>
+              <div class="ivu-form-item-content">
+                <div class="mobile-form-tip">本系统所有数据均为招生单位提供，招生单位对查询结果负责解释。</div>
+                <button type="submit" class="ivu-btn ivu-btn-primary">查询</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 阶段 3：官方精确成绩单结果页（直搬官方 .cjcx-box + .cjxx-info + .cjcx-bz） -->
+      <section id="stageResult" class="result-shell hidden">
+        <div class="pc-notice-top-box">
+          <div class="cjcx-bz-title" style="font-size:14px;font-weight:700;color:#2b2e33;margin-bottom:6px;">招生单位说明</div>
+          <div class="cjcx-bz-content" id="pcTopNoticeText"></div>
+        </div>
+
+        <div class="cjcx-box" id="watermarkBox">
+          <table class="cjxx-info">
+            <tbody id="scoreTbody"></tbody>
+          </table>
+
+          <div class="cjcx-bz">
+            <h3 class="cjcx-bz-title">招生单位说明</h3>
+            <div class="cjcx-bz-content" id="pcSideNoticeText"></div>
+          </div>
+
+          <div class="cjcx-back-wrap">
+            <button type="button" class="ivu-btn ivu-btn-primary" id="btnResBack">返回</button>
+          </div>
+        </div>
+
+        <div class="cjcx-tip">
+          <span class="pc-tip-prefix">注：</span><span class="mobile-tip-prefix">本系统所有数据均为招生单位提供，招生单位对查询结果负责解释。</span>若查询的成绩为负值，表示有缺考、违纪等情况。若仍对查询结果有疑问，请咨询相应的招生单位。
+        </div>
+      </section>
+    </div>
+
+    <!-- 官方深黑灰页脚（精确 #282828 / 198px） -->
+    <div class="footer-wrapper">
+      <div class="footer">
+        <div class="footer-list">
+          <a>学信网</a><a>中心简介</a><a>关于我们</a><a>版权声明</a><a>帮助中心</a><a>网站地图</a><a>网站宣传</a>
+        </div>
+        <div class="footer-units">
+          <div>主办单位：<a>教育部学生服务与素质发展中心</a></div>
+          <div>Copyright © 2003-<span id="footerYear">2027</span> <a>学信网</a> All Rights Reserved</div>
+          <div>京ICP备19004913号-1　|　京公网安备11010202009747号</div>
+        </div>
+        <div class="footer-media">
+          <a>官方微信</a><a>官方微博</a>
+        </div>
+        <div class="footer-msg">
+          <div>客服热线：010-67410388</div>
+          <div>客服邮箱：kefu@chsi.com.cn</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 官方五竖条加载遮罩 -->
+  <div class="loading-mask" id="loadingMask">
+    <div class="spinner"><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+
+  <div class="toast-tip" id="toastTip"></div>
+
+  <!-- 隐蔽配置弹窗 -->
+  <div class="modal-mask" id="configModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3>本地演示配置</h3>
+          <div class="sub">按 Shift + L / Ctrl + E / 双击蓝条 / 点击“用户中心”打开 · 数据仅存本地浏览器</div>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseModal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="m-tip">
+          表单页默认完全留空（不自动预填姓名、证件号、准考证号）。若用户在表单手动输入姓名/准考证号，默认会直接带入成绩单；也可取消勾选下方同步选项，强制显示配置中的姓名与准考证号。
+        </div>
+
+        <div class="m-sec">基础设置与版式 <span class="hint">全国 31 省市 910 所院校已内置</span></div>
+        <div class="m-grid2">
+          <div class="m-fg"><label>年份</label><input id="cfgYear" /></div>
+          <div class="m-fg">
+            <label>当前展示页面</label>
+            <select id="cfgStage">
+              <option value="directory">1. 省市 + 910所招生单位大厅</option>
+              <option value="query">2. 院校查分表单页（全空手输）</option>
+              <option value="result">3. 成绩查询结果页</option>
+            </select>
+          </div>
+        </div>
+        <div class="m-grid2">
+          <div class="m-fg"><label>招生单位代码（5位）</label><input id="cfgSchoolCode" /></div>
+          <div class="m-fg"><label>报考大学 / 水印名称</label><input id="cfgSchoolName" /></div>
+        </div>
+        <div class="m-grid2">
+          <div class="m-fg">
+            <label>PC 成绩页官方版式</label>
+            <select id="cfgLayout">
+              <option value="split">经典原版（右侧悬浮灰底说明卡 .cjcx-bz）</option>
+              <option value="top">新版宽屏（顶部浅蓝说明框）</option>
+            </select>
+          </div>
+          <div class="m-fg"><label>备注</label><input id="cfgRemark" /></div>
+        </div>
+
+        <div class="m-sec">考生信息 <span class="hint">流水号/报名号留空时每次查询自动随机生成</span></div>
+        <div class="m-grid2">
+          <div class="m-fg"><label>姓名</label><input id="cfgName" /></div>
+          <div class="m-fg"><label>准考证号（15位）</label><input id="cfgExamNo" /></div>
+        </div>
+        <div class="m-grid2">
+          <div class="m-fg"><label>查询流水号（留空随机）</label><input id="cfgSerial" placeholder="留空则每次随机生成" /></div>
+          <div class="m-fg"><label>报名号（留空随机）</label><input id="cfgRegNo" placeholder="留空则每次随机生成" /></div>
+        </div>
+        <label class="m-check"><input type="checkbox" id="cfgShowSerial" /> 结果页显示“查询流水号”行</label>
+        <label class="m-check"><input type="checkbox" id="cfgSyncInput" /> 查分表单手输的姓名和准考证号自动同步到成绩单</label>
+
+        <div class="m-sec">各科成绩 <span class="hint">自动汇总总分（支持小数或 -1 缺考状态码）</span></div>
+        <div class="total-banner">
+          <span>总分</span>
+          <div><b id="cfgTotalPreview">0</b> <span id="cfgCountPreview" style="color:#65696e;font-size:12px;">共 4 门</span></div>
+        </div>
+        <div id="courseListBox"></div>
+        <button type="button" class="ivu-btn ivu-btn-primary" id="btnAddCourse" style="height:30px;padding:0 14px;font-size:12.5px;margin-bottom:10px;">+ 添加科目</button>
+
+        <div class="m-sec">招生单位说明 <span class="hint">PC 与手机端共用同一段官方字段，留空则自动隐藏说明区</span></div>
+        <div class="m-fg">
+          <label>真实高校常用模板（选择后自动填入，可自由改写）</label>
+          <select id="cfgNoticePreset">
+            <option value="official_wait">官方复试部署公告（2027 通用，无日期穿帮）</option>
+            <option value="no_paper">极简纸质单声明（不发放书面成绩单）</option>
+            <option value="three_points">三点标准版（不查排名 + 复核范围 + 关注公告）</option>
+            <option value="none_word">简写“无”（部分高校真实样式）</option>
+            <option value="empty_hide">留空隐藏（页面不显示招生单位说明块）</option>
+            <option value="custom">自定义文案</option>
+          </select>
+        </div>
+        <div class="m-fg"><label>说明正文（手机端自动拼接“招生单位说明：”前缀）</label><textarea id="cfgNotice" rows="3" placeholder="留空则 PC 说明卡片与手机端淡黄条自动隐藏"></textarea></div>
+      </div>
+      <div class="modal-foot">
+        <div class="modal-foot-l">
+          <button type="button" class="ivu-btn" id="btnResetCfg">恢复默认</button>
+          <button type="button" class="ivu-btn" id="btnExportPng">导出成绩单图片</button>
+          <button type="button" class="ivu-btn" id="btnCopyShare">复制只读链接</button>
+        </div>
+        <div class="modal-foot-r">
+          <button type="button" class="ivu-btn ivu-btn-primary" id="btnDoneModal">完成</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "yz_score_sim_official_v5";
+      const NOTICE_PRESETS = {
+        official_wait:
+          "有关复试资格基本线及复试录取工作等将按照上级部门的统一部署进行安排，请考生密切关注我校研招网站公告，耐心等待后续通知。",
+        no_paper:
+          "本校不发放初试书面成绩单。考生如需初试成绩证明，可自行保存电子成绩。",
+        three_points:
+          "1.我校不提供专业排名查询，不提供纸质版成绩单。\n2.成绩复核范围仅限漏改、漏统、错统，评卷宽严不在复核范围内，请在规定时间内按我校研究生院官网公告申请。\n3.复试分数线及后续复试安排请关注我校研招网公告。",
+        none_word: "无",
+        empty_hide: ""
+      };
+      const PROVINCES = [
+        { code: "11", name: "北京" }, { code: "12", name: "天津" }, { code: "13", name: "河北" },
+        { code: "14", name: "山西" }, { code: "15", name: "内蒙古" }, { code: "21", name: "辽宁" },
+        { code: "22", name: "吉林" }, { code: "23", name: "黑龙江" }, { code: "31", name: "上海" },
+        { code: "32", name: "江苏" }, { code: "33", name: "浙江" }, { code: "34", name: "安徽" },
+        { code: "35", name: "福建" }, { code: "36", name: "江西" }, { code: "37", name: "山东" },
+        { code: "41", name: "河南" }, { code: "42", name: "湖北" }, { code: "43", name: "湖南" },
+        { code: "44", name: "广东" }, { code: "45", name: "广西" }, { code: "46", name: "海南" },
+        { code: "50", name: "重庆" }, { code: "51", name: "四川" }, { code: "52", name: "贵州" },
+        { code: "53", name: "云南" }, { code: "54", name: "西藏" }, { code: "61", name: "陕西" },
+        { code: "62", name: "甘肃" }, { code: "63", name: "青海" }, { code: "64", name: "宁夏" },
+        { code: "65", name: "新疆" }
+      ];
+      const ALL_SCHOOLS = {"11":[{"c":"10001","n":"北京大学"},{"c":"10002","n":"中国人民大学"},{"c":"10003","n":"清华大学"},{"c":"10004","n":"北京交通大学"},{"c":"10005","n":"北京工业大学"},{"c":"10006","n":"北京航空航天大学"},{"c":"10007","n":"北京理工大学"},{"c":"10008","n":"北京科技大学"},{"c":"10009","n":"北方工业大学"},{"c":"10010","n":"北京化工大学"},{"c":"10011","n":"北京工商大学"},{"c":"10012","n":"北京服装学院"},{"c":"10013","n":"北京邮电大学"},{"c":"10015","n":"北京印刷学院"},{"c":"10016","n":"北京建筑大学"},{"c":"10017","n":"北京石油化工学院"},{"c":"10018","n":"北京电子科技学院"},{"c":"10019","n":"中国农业大学"},{"c":"10020","n":"北京农学院"},{"c":"10022","n":"北京林业大学"},{"c":"10023","n":"北京协和医学院"},{"c":"10025","n":"首都医科大学"},{"c":"10026","n":"北京中医药大学"},{"c":"10027","n":"北京师范大学"},{"c":"10028","n":"首都师范大学"},{"c":"10029","n":"首都体育学院"},{"c":"10030","n":"北京外国语大学"},{"c":"10031","n":"北京第二外国语学院"},{"c":"10032","n":"北京语言大学"},{"c":"10033","n":"中国传媒大学"},{"c":"10034","n":"中央财经大学"},{"c":"10036","n":"对外经济贸易大学"},{"c":"10037","n":"北京物资学院"},{"c":"10038","n":"首都经济贸易大学"},{"c":"10040","n":"外交学院"},{"c":"10041","n":"中国人民公安大学"},{"c":"10042","n":"国际关系学院"},{"c":"10043","n":"北京体育大学"},{"c":"10045","n":"中央音乐学院"},{"c":"10046","n":"中国音乐学院"},{"c":"10047","n":"中央美术学院"},{"c":"10048","n":"中央戏剧学院"},{"c":"10049","n":"中国戏曲学院"},{"c":"10050","n":"北京电影学院"},{"c":"10051","n":"北京舞蹈学院"},{"c":"10052","n":"中央民族大学"},{"c":"10053","n":"中国政法大学"},{"c":"10054","n":"华北电力大学"},{"c":"11149","n":"中华女子学院"},{"c":"11232","n":"北京信息科技大学"},{"c":"11413","n":"中国矿业大学(北京)"},{"c":"11414","n":"中国石油大学(北京)"},{"c":"11415","n":"中国地质大学(北京)"},{"c":"11417","n":"北京联合大学"},{"c":"11418","n":"北京城市学院"},{"c":"11625","n":"中国青年政治学院"},{"c":"12453","n":"中国劳动关系学院"},{"c":"14430","n":"中国科学院大学"},{"c":"14596","n":"中国社会科学院大学"},{"c":"80401","n":"北京国家会计学院"},{"c":"80901","n":"中国科学技术信息研究所"},{"c":"81601","n":"中国财政科学研究院"},{"c":"82001","n":"商务部国际贸易经济合作研究院"},{"c":"82101","n":"中国农业科学院"},{"c":"82110","n":"中国兽医药品监察所"},{"c":"82201","n":"中国林业科学研究院"},{"c":"82301","n":"中国水利水电科学研究院"},{"c":"82302","n":"中国电力科学研究院"},{"c":"82401","n":"中国建筑科学研究院"},{"c":"82402","n":"中国城市规划设计研究院"},{"c":"82403","n":"中国建筑设计研究院"},{"c":"82405","n":"中国环境科学研究院"},{"c":"82501","n":"中国地质科学院"},{"c":"82601","n":"钢铁研究总院"},{"c":"82602","n":"中冶集团建筑研究总院"},{"c":"82605","n":"冶金自动化研究院"},{"c":"82701","n":"机械科学研究总院"},{"c":"82702","n":"机械科学研究总院(北京机械工业自动化研究所)"},{"c":"82703","n":"机械科学研究总院(北京机电研究所)"},{"c":"82715","n":"中国农业机械化科学研究院"},{"c":"82801","n":"中国原子能科学研究院"},{"c":"82803","n":"核工业第二研究设计院"},{"c":"82806","n":"核工业北京地质研究院"},{"c":"82817","n":"中国工程物理研究院"},{"c":"82901","n":"中国航空研究院"},{"c":"82902","n":"中国航空研究院(北京航空精密机械研究所)"},{"c":"82913","n":"中国航空研究院(北京航空材料研究院)"},{"c":"82914","n":"中国航空研究院(625所)"},{"c":"82932","n":"中国航空研究院(北京长城计量测试技术研究所)"},{"c":"83000","n":"中国电子科技集团有限公司研究生院"},{"c":"83001","n":"华北计算机系统工程研究所"},{"c":"83107","n":"中国兵器科学研究院(中国北方车辆研究所)"},{"c":"83201","n":"中国运载火箭技术研究院"},{"c":"83221","n":"中国航天科工集团第二研究院"},{"c":"83241","n":"中国航天科工集团第三研究院"},{"c":"83266","n":"中国空间技术研究院"},{"c":"83301","n":"煤炭科学研究总院"},{"c":"83401","n":"石油勘探开发科学研究院"},{"c":"83501","n":"北京化工研究院"},{"c":"83705","n":"中国食品发酵工业研究院"},{"c":"83706","n":"中国制浆造纸研究院"},{"c":"83801","n":"中国铁道科学研究院"},{"c":"83902","n":"交通运输部公路科学研究所"},{"c":"84001","n":"电信科学技术研究院"},{"c":"84201","n":"中国艺术研究院"},{"c":"84202","n":"中国电影艺术研究中心"},{"c":"84501","n":"中国疾病预防控制中心"},{"c":"84502","n":"中国中医科学院"},{"c":"84503","n":"中国药品检定研究院"},{"c":"84504","n":"北京生物制品研究所"},{"c":"84508","n":"中日友好临床医学研究所"},{"c":"84512","n":"国家老年医学中心"},{"c":"84601","n":"国家体育总局体育科学研究所"},{"c":"84901","n":"中国建筑材料科学研究总院"},{"c":"85101","n":"中国气象科学研究院"},{"c":"85304","n":"国家海洋环境预报中心"},{"c":"85401","n":"中国地震局地球物理研究所"},{"c":"85402","n":"中国地震局地质研究所"},{"c":"85405","n":"中国地震局地震预测研究所"},{"c":"85407","n":"应急管理部国家自然灾害防治研究院"},{"c":"85801","n":"中国计量科学研究院"},{"c":"86001","n":"中国测绘科学研究院"},{"c":"86201","n":"中国舰船研究院"},{"c":"86301","n":"石油化工科学研究院"},{"c":"86402","n":"北京矿冶研究总院"},{"c":"86403","n":"北京有色金属研究总院"},{"c":"87102","n":"北京市科学技术研究院城市安全与环境科学研究所"},{"c":"87110","n":"北京市心肺血管疾病研究所"},{"c":"87112","n":"北京市结核病胸部肿瘤研究所"},{"c":"87113","n":"北京市创伤骨科研究所"},{"c":"87120","n":"首都儿科研究所"},{"c":"89611","n":"中共北京市委党校"},{"c":"89952","n":"长江商学院"},{"c":"89953","n":"中央社会主义学院"},{"c":"92001","n":"国防大学"},{"c":"92007","n":"陆军航空兵学院"},{"c":"92010","n":"陆军防化学院"},{"c":"92020","n":"空军指挥学院"},{"c":"92033","n":"军事航天部队航天工程大学"},{"c":"92101","n":"军事科学院"},{"c":"92104","n":"解放军医学院"}],"12":[{"c":"10055","n":"南开大学"},{"c":"10056","n":"天津大学"},{"c":"10057","n":"天津科技大学"},{"c":"10058","n":"天津工业大学"},{"c":"10059","n":"中国民航大学"},{"c":"10060","n":"天津理工大学"},{"c":"10061","n":"天津农学院"},{"c":"10062","n":"天津医科大学"},{"c":"10063","n":"天津中医药大学"},{"c":"10065","n":"天津师范大学"},{"c":"10066","n":"天津职业技术师范大学"},{"c":"10068","n":"天津外国语大学"},{"c":"10069","n":"天津商业大学"},{"c":"10070","n":"天津财经大学"},{"c":"10071","n":"天津体育学院"},{"c":"10072","n":"天津音乐学院"},{"c":"10073","n":"天津美术学院"},{"c":"10792","n":"天津城建大学"},{"c":"12105","n":"天津中德应用技术大学"},{"c":"82804","n":"核工业理化工程研究院"},{"c":"83245","n":"中国航天科工集团公司第三研究院(8357所)"},{"c":"83246","n":"中国航天科工集团第三研究院(8358所)"},{"c":"85305","n":"国家海洋技术中心"},{"c":"86211","n":"中国舰船研究院(天津航海仪器研究所)"},{"c":"92018","n":"海军勤务学院"},{"c":"92037","n":"武警指挥学院"},{"c":"92042","n":"武警后勤学院"}],"13":[{"c":"10075","n":"河北大学"},{"c":"10076","n":"河北工程大学"},{"c":"10077","n":"河北地质大学"},{"c":"10079","n":"华北电力大学(保定)"},{"c":"10080","n":"河北工业大学"},{"c":"10081","n":"华北理工大学"},{"c":"10082","n":"河北科技大学"},{"c":"10084","n":"河北建筑工程学院"},{"c":"10086","n":"河北农业大学"},{"c":"10089","n":"河北医科大学"},{"c":"10092","n":"河北北方学院"},{"c":"10093","n":"承德医学院"},{"c":"10094","n":"河北师范大学"},{"c":"10099","n":"唐山师范学院"},{"c":"10107","n":"石家庄铁道大学"},{"c":"10216","n":"燕山大学"},{"c":"10798","n":"河北科技师范学院"},{"c":"11104","n":"应急管理大学"},{"c":"11105","n":"中国人民警察大学"},{"c":"11420","n":"河北金融学院"},{"c":"11629","n":"北华航天工业学院"},{"c":"11832","n":"河北经贸大学"},{"c":"11903","n":"中央司法警官学院"},{"c":"12784","n":"河北传媒学院"},{"c":"14432","n":"河北中医药大学"}],"14":[{"c":"10108","n":"山西大学"},{"c":"10109","n":"太原科技大学"},{"c":"10110","n":"中北大学"},{"c":"10112","n":"太原理工大学"},{"c":"10113","n":"山西农业大学"},{"c":"10114","n":"山西医科大学"},{"c":"10117","n":"长治医学院"},{"c":"10118","n":"山西师范大学"},{"c":"10119","n":"太原师范学院"},{"c":"10120","n":"山西大同大学"},{"c":"10123","n":"运城学院"},{"c":"10125","n":"山西财经大学"},{"c":"10809","n":"山西中医药大学"},{"c":"82808","n":"中国辐射防护研究院"},{"c":"83106","n":"中国兵器科学研究院(中国北方自动控制技术研究所)"},{"c":"83704","n":"中国日用化学工业研究院"},{"c":"87401","n":"山西省中医药研究院"}],"15":[{"c":"10126","n":"内蒙古大学"},{"c":"10127","n":"内蒙古科技大学"},{"c":"10128","n":"内蒙古工业大学"},{"c":"10129","n":"内蒙古农业大学"},{"c":"10132","n":"内蒙古医科大学"},{"c":"10135","n":"内蒙古师范大学"},{"c":"10136","n":"内蒙古民族大学"},{"c":"10138","n":"赤峰大学"},{"c":"10139","n":"内蒙古财经大学"},{"c":"10819","n":"呼伦贝尔学院"},{"c":"11709","n":"呼和浩特民族学院"},{"c":"14531","n":"内蒙古艺术学院"},{"c":"83102","n":"中国兵器科学研究院(内蒙古金属材料研究所)"}],"21":[{"c":"10140","n":"辽宁大学"},{"c":"10141","n":"大连理工大学"},{"c":"10142","n":"沈阳工业大学"},{"c":"10143","n":"沈阳航空航天大学"},{"c":"10144","n":"沈阳理工大学"},{"c":"10145","n":"东北大学"},{"c":"10146","n":"辽宁科技大学"},{"c":"10147","n":"辽宁工程技术大学"},{"c":"10148","n":"辽宁石油化工大学"},{"c":"10149","n":"沈阳化工大学"},{"c":"10150","n":"大连交通大学"},{"c":"10151","n":"大连海事大学"},{"c":"10152","n":"大连工业大学"},{"c":"10153","n":"沈阳建筑大学"},{"c":"10154","n":"辽宁工业大学"},{"c":"10157","n":"沈阳农业大学"},{"c":"10158","n":"大连海洋大学"},{"c":"10159","n":"中国医科大学"},{"c":"10160","n":"锦州医科大学"},{"c":"10161","n":"大连医科大学"},{"c":"10162","n":"辽宁中医药大学"},{"c":"10163","n":"沈阳药科大学"},{"c":"10164","n":"沈阳医学院"},{"c":"10165","n":"辽宁师范大学"},{"c":"10166","n":"沈阳师范大学"},{"c":"10167","n":"渤海大学"},{"c":"10169","n":"鞍山师范学院"},{"c":"10172","n":"大连外国语大学"},{"c":"10173","n":"东北财经大学"},{"c":"10175","n":"中国刑事警察学院"},{"c":"10176","n":"沈阳体育学院"},{"c":"10177","n":"沈阳音乐学院"},{"c":"10178","n":"鲁迅美术学院"},{"c":"11035","n":"沈阳大学"},{"c":"11258","n":"大连大学"},{"c":"11632","n":"沈阳工程学院"},{"c":"12026","n":"大连民族大学"},{"c":"82705","n":"机械科学研究总院(沈阳铸造研究所)"},{"c":"82903","n":"中国航空研究院(601所)"},{"c":"83503","n":"沈阳化工研究院"},{"c":"86220","n":"中国舰船研究院(大连测控技术研究所)"},{"c":"89621","n":"中共辽宁省委党校"},{"c":"92014","n":"海军大连舰艇学院"}],"22":[{"c":"10183","n":"吉林大学"},{"c":"10184","n":"延边大学"},{"c":"10186","n":"长春理工大学"},{"c":"10188","n":"东北电力大学"},{"c":"10190","n":"长春工业大学"},{"c":"10191","n":"吉林建筑大学"},{"c":"10192","n":"吉林化工大学"},{"c":"10193","n":"吉林农业大学"},{"c":"10199","n":"长春中医药大学"},{"c":"10200","n":"东北师范大学"},{"c":"10201","n":"北华大学"},{"c":"10203","n":"吉林师范大学"},{"c":"10204","n":"吉林工程技术师范学院"},{"c":"10205","n":"长春师范大学"},{"c":"10207","n":"吉林财经大学"},{"c":"10208","n":"吉林体育学院"},{"c":"10209","n":"吉林艺术学院"},{"c":"10964","n":"吉林外国语大学"},{"c":"11437","n":"长春工程学院"},{"c":"11726","n":"长春大学"},{"c":"89622","n":"中共吉林省委党校(吉林省行政学院)"},{"c":"92021","n":"空军航空大学"}],"23":[{"c":"10212","n":"黑龙江大学"},{"c":"10213","n":"哈尔滨工业大学"},{"c":"10214","n":"哈尔滨理工大学"},{"c":"10217","n":"哈尔滨工程大学"},{"c":"10219","n":"黑龙江科技大学"},{"c":"10220","n":"东北石油大学"},{"c":"10222","n":"佳木斯大学"},{"c":"10223","n":"黑龙江八一农垦大学"},{"c":"10224","n":"东北农业大学"},{"c":"10225","n":"东北林业大学"},{"c":"10226","n":"哈尔滨医科大学"},{"c":"10228","n":"黑龙江中医药大学"},{"c":"10229","n":"牡丹江医科大学"},{"c":"10231","n":"哈尔滨师范大学"},{"c":"10232","n":"齐齐哈尔大学"},{"c":"10233","n":"牡丹江师范学院"},{"c":"10234","n":"哈尔滨学院"},{"c":"10240","n":"哈尔滨商业大学"},{"c":"10242","n":"哈尔滨体育学院"},{"c":"11230","n":"齐齐哈尔医学院"},{"c":"11446","n":"黑龙江东方学院"},{"c":"11802","n":"黑龙江工程学院"},{"c":"14560","n":"哈尔滨音乐学院"},{"c":"82706","n":"机械科学研究总院(哈尔滨焊接研究所)"},{"c":"85406","n":"中国地震局工程力学研究所"},{"c":"86209","n":"中国舰船研究院(哈尔滨船舶锅炉涡轮机研究所)"},{"c":"87801","n":"黑龙江省中医药科学院"},{"c":"87802","n":"黑龙江省社会科学院"},{"c":"87804","n":"黑龙江省科学院石油化学研究院"},{"c":"89623","n":"中共黑龙江省委党校"}],"31":[{"c":"10246","n":"复旦大学"},{"c":"10247","n":"同济大学"},{"c":"10248","n":"上海交通大学"},{"c":"10251","n":"华东理工大学"},{"c":"10252","n":"上海理工大学"},{"c":"10254","n":"上海海事大学"},{"c":"10255","n":"东华大学"},{"c":"10256","n":"上海电力大学"},{"c":"10259","n":"上海应用技术大学"},{"c":"10264","n":"上海海洋大学"},{"c":"10268","n":"上海中医药大学"},{"c":"10269","n":"华东师范大学"},{"c":"10270","n":"上海师范大学"},{"c":"10271","n":"上海外国语大学"},{"c":"10272","n":"上海财经大学"},{"c":"10273","n":"上海对外经贸大学"},{"c":"10274","n":"上海海关学院"},{"c":"10276","n":"华东政法大学"},{"c":"10277","n":"上海体育大学"},{"c":"10278","n":"上海音乐学院"},{"c":"10279","n":"上海戏剧学院"},{"c":"10280","n":"上海大学"},{"c":"10856","n":"上海工程技术大学"},{"c":"11047","n":"上海立信会计金融学院"},{"c":"11458","n":"上海电机学院"},{"c":"11833","n":"上海杉达学院"},{"c":"11835","n":"上海政法学院"},{"c":"12044","n":"上海第二工业大学"},{"c":"12050","n":"上海商学院"},{"c":"14423","n":"上海科技大学"},{"c":"80402","n":"上海国家会计学院"},{"c":"82707","n":"机械科学研究总院(上海材料研究所)"},{"c":"82937","n":"中国航空研究院(640所)"},{"c":"83285","n":"上海航天技术研究院"},{"c":"83502","n":"上海化工研究院"},{"c":"84002","n":"电信科学技术研究院(第一研究所)"},{"c":"84505","n":"上海生物制品研究所"},{"c":"85901","n":"中国医药工业研究总院"},{"c":"86207","n":"中国舰船研究院(上海船舶设备研究所)"},{"c":"86208","n":"中国舰船研究院(上海船用柴油机研究所)"},{"c":"87902","n":"上海国际问题研究院"},{"c":"87903","n":"上海社会科学院"},{"c":"89631","n":"中共上海市委党校"},{"c":"92017","n":"海军军医大学"}],"32":[{"c":"10284","n":"南京大学"},{"c":"10285","n":"苏州大学"},{"c":"10286","n":"东南大学"},{"c":"10287","n":"南京航空航天大学"},{"c":"10288","n":"南京理工大学"},{"c":"10289","n":"江苏科技大学"},{"c":"10290","n":"中国矿业大学"},{"c":"10291","n":"南京工业大学"},{"c":"10292","n":"常州大学"},{"c":"10293","n":"南京邮电大学"},{"c":"10294","n":"河海大学"},{"c":"10295","n":"江南大学"},{"c":"10298","n":"南京林业大学"},{"c":"10299","n":"江苏大学"},{"c":"10300","n":"南京信息工程大学"},{"c":"10304","n":"南通大学"},{"c":"10305","n":"盐城工学院"},{"c":"10307","n":"南京农业大学"},{"c":"10312","n":"南京医科大学"},{"c":"10313","n":"徐州医科大学"},{"c":"10315","n":"南京中医药大学"},{"c":"10316","n":"中国药科大学"},{"c":"10319","n":"南京师范大学"},{"c":"10320","n":"江苏师范大学"},{"c":"10323","n":"淮阴师范学院"},{"c":"10324","n":"盐城师范学院"},{"c":"10327","n":"南京财经大学"},{"c":"10329","n":"江苏警官学院"},{"c":"10330","n":"南京体育学院"},{"c":"10331","n":"南京艺术学院"},{"c":"10332","n":"苏州科技大学"},{"c":"10333","n":"苏州工学院"},{"c":"11049","n":"淮安大学"},{"c":"11055","n":"常州工学院"},{"c":"11117","n":"扬州大学"},{"c":"11276","n":"南京工程学院"},{"c":"11287","n":"南京审计大学"},{"c":"11460","n":"南京晓庄学院"},{"c":"11463","n":"江苏理工学院"},{"c":"11641","n":"江苏海洋大学"},{"c":"11998","n":"徐州工程学院"},{"c":"12213","n":"南京警察学院"},{"c":"13573","n":"金陵科技学院"},{"c":"82303","n":"国网电力科学研究院"},{"c":"82306","n":"南京水利科学研究院"},{"c":"82927","n":"中国航空研究院(609所)"},{"c":"86205","n":"中国舰船研究院(中国船舶科学研究中心)"},{"c":"86210","n":"中国舰船研究院(江苏自动化研究所)"},{"c":"88001","n":"江苏省中国科学院植物研究所"},{"c":"88002","n":"江苏省血吸虫病防治研究所"},{"c":"89632","n":"中共江苏省委党校"},{"c":"92003","n":"陆军指挥学院"},{"c":"92004","n":"陆军工程大学"},{"c":"92012","n":"海军指挥学院"},{"c":"92028","n":"空军勤务学院"},{"c":"92103","n":"网络空间部队第五十六研究所"}],"33":[{"c":"10335","n":"浙江大学"},{"c":"10336","n":"杭州电子科技大学"},{"c":"10337","n":"浙江工业大学"},{"c":"10338","n":"浙江理工大学"},{"c":"10340","n":"浙江海洋大学"},{"c":"10341","n":"浙江农林大学"},{"c":"10343","n":"温州医科大学"},{"c":"10344","n":"浙江中医药大学"},{"c":"10345","n":"浙江师范大学"},{"c":"10346","n":"杭州师范大学"},{"c":"10347","n":"湖州师范大学"},{"c":"10349","n":"绍兴大学"},{"c":"10350","n":"台州学院"},{"c":"10351","n":"温州大学"},{"c":"10352","n":"丽水学院"},{"c":"10353","n":"浙江工商大学"},{"c":"10354","n":"嘉兴大学"},{"c":"10355","n":"中国美术学院"},{"c":"10356","n":"中国计量大学"},{"c":"10876","n":"浙江万里学院"},{"c":"11057","n":"浙江科技大学"},{"c":"11058","n":"宁波工程学院"},{"c":"11482","n":"浙江财经大学"},{"c":"11483","n":"浙江警察学院"},{"c":"11488","n":"衢州学院"},{"c":"11646","n":"宁波大学"},{"c":"11647","n":"浙江传媒学院"},{"c":"11842","n":"浙江树人学院"},{"c":"12792","n":"浙江越秀外国语学院"},{"c":"13021","n":"浙大城市学院"},{"c":"13022","n":"浙大宁波理工学院"},{"c":"13023","n":"杭州医学院"},{"c":"14275","n":"浙江外国语学院"},{"c":"14535","n":"浙江音乐学院"},{"c":"85302","n":"自然资源部第二海洋研究所"},{"c":"86204","n":"中国舰船研究院(杭州应用声学研究所)"},{"c":"89633","n":"中共浙江省委党校"}],"34":[{"c":"10357","n":"安徽大学"},{"c":"10358","n":"中国科学技术大学"},{"c":"10359","n":"合肥工业大学"},{"c":"10360","n":"安徽工业大学"},{"c":"10361","n":"安徽理工大学"},{"c":"10363","n":"安徽工程大学"},{"c":"10364","n":"安徽农业大学"},{"c":"10366","n":"安徽医科大学"},{"c":"10367","n":"蚌埠医科大学"},{"c":"10368","n":"皖南医科大学"},{"c":"10369","n":"安徽中医药大学"},{"c":"10370","n":"安徽师范大学"},{"c":"10371","n":"阜阳师范大学"},{"c":"10372","n":"安庆师范大学"},{"c":"10373","n":"淮北师范大学"},{"c":"10376","n":"皖西学院"},{"c":"10377","n":"滁州学院"},{"c":"10378","n":"安徽财经大学"},{"c":"10379","n":"宿州学院"},{"c":"10878","n":"安徽建筑大学"},{"c":"10879","n":"安徽科技工程大学"},{"c":"11059","n":"合肥大学"},{"c":"14098","n":"合肥师范学院"},{"c":"82604","n":"马鞍山矿山研究院"},{"c":"92005","n":"陆军兵种大学"}],"35":[{"c":"10384","n":"厦门大学"},{"c":"10385","n":"华侨大学"},{"c":"10386","n":"福州大学"},{"c":"10388","n":"福建理工大学"},{"c":"10389","n":"福建农林大学"},{"c":"10390","n":"集美大学"},{"c":"10392","n":"福建医科大学"},{"c":"10393","n":"福建中医药大学"},{"c":"10394","n":"福建师范大学"},{"c":"10395","n":"闽江大学"},{"c":"10397","n":"武夷学院"},{"c":"10398","n":"宁德师范学院"},{"c":"10399","n":"泉州师范学院"},{"c":"10402","n":"闽南师范大学"},{"c":"11062","n":"厦门理工学院"},{"c":"11311","n":"三明学院"},{"c":"11312","n":"龙岩学院"},{"c":"11498","n":"莆田学院"},{"c":"13763","n":"福建江夏学院"},{"c":"80403","n":"厦门国家会计学院"},{"c":"85303","n":"自然资源部第三海洋研究所"}],"36":[{"c":"10403","n":"南昌大学"},{"c":"10404","n":"华东交通大学"},{"c":"10405","n":"东华理工大学"},{"c":"10406","n":"南昌航空大学"},{"c":"10407","n":"江西理工大学"},{"c":"10408","n":"景德镇陶瓷大学"},{"c":"10410","n":"江西农业大学"},{"c":"10412","n":"江西中医药大学"},{"c":"10413","n":"赣南医科大学"},{"c":"10414","n":"江西师范大学"},{"c":"10416","n":"上饶师范学院"},{"c":"10417","n":"宜春学院"},{"c":"10418","n":"赣南师范大学"},{"c":"10419","n":"井冈山大学"},{"c":"10421","n":"江西财经大学"},{"c":"11318","n":"江西科技师范大学"},{"c":"11319","n":"江西水利电力大学"},{"c":"11843","n":"九江学院"},{"c":"82938","n":"中国航空研究院(602所)"},{"c":"92006","n":"陆军步兵学院"}],"37":[{"c":"10422","n":"山东大学"},{"c":"10423","n":"中国海洋大学"},{"c":"10424","n":"山东科技大学"},{"c":"10425","n":"中国石油大学(华东)"},{"c":"10426","n":"青岛科技大学"},{"c":"10427","n":"济南大学"},{"c":"10429","n":"青岛理工大学"},{"c":"10430","n":"山东建筑大学"},{"c":"10431","n":"齐鲁工业大学"},{"c":"10433","n":"山东理工大学"},{"c":"10434","n":"山东农业大学"},{"c":"10435","n":"青岛农业大学"},{"c":"10438","n":"山东第二医科大学"},{"c":"10439","n":"山东第一医科大学"},{"c":"10440","n":"山东医药大学"},{"c":"10441","n":"山东中医药大学"},{"c":"10443","n":"济宁医学院"},{"c":"10445","n":"山东师范大学"},{"c":"10446","n":"曲阜师范大学"},{"c":"10447","n":"聊城大学"},{"c":"10448","n":"德州学院"},{"c":"10449","n":"山东航空学院"},{"c":"10451","n":"鲁东大学"},{"c":"10452","n":"临沂大学"},{"c":"10453","n":"泰山学院"},{"c":"10456","n":"山东财经大学"},{"c":"10457","n":"山东体育学院"},{"c":"10458","n":"山东艺术学院"},{"c":"10904","n":"枣庄学院"},{"c":"10908","n":"山东工艺美术学院"},{"c":"11065","n":"青岛大学"},{"c":"11066","n":"烟台大学"},{"c":"11067","n":"潍坊学院"},{"c":"11510","n":"山东交通学院"},{"c":"11688","n":"山东工商学院"},{"c":"14100","n":"山东政法学院"},{"c":"83115","n":"中国兵器科学研究院(山东非金属材料研究所)"},{"c":"85301","n":"自然资源部第一海洋研究所"},{"c":"89637","n":"中共山东省委党校"},{"c":"92015","n":"海军潜艇学院"},{"c":"92016","n":"海军航空大学"}],"41":[{"c":"10078","n":"华北水利水电大学"},{"c":"10459","n":"郑州大学"},{"c":"10460","n":"河南理工大学"},{"c":"10462","n":"郑州轻工业大学"},{"c":"10463","n":"河南工业大学"},{"c":"10464","n":"河南科技大学"},{"c":"10465","n":"中原工学院"},{"c":"10466","n":"河南农业大学"},{"c":"10467","n":"河南科技学院"},{"c":"10471","n":"河南中医药大学"},{"c":"10472","n":"河南医药大学"},{"c":"10475","n":"河南大学"},{"c":"10476","n":"河南师范大学"},{"c":"10477","n":"信阳师范大学"},{"c":"10479","n":"安阳师范学院"},{"c":"10481","n":"南阳师范学院"},{"c":"10482","n":"洛阳师范学院"},{"c":"10484","n":"河南财经政法大学"},{"c":"10485","n":"郑州航空工业管理学院"},{"c":"10919","n":"平顶山学院"},{"c":"11765","n":"河南城建学院"},{"c":"82708","n":"机械科学研究总院(郑州机械研究所)"},{"c":"82907","n":"中国航空研究院(014中心)"},{"c":"82908","n":"中国航空研究院(613所)"},{"c":"83708","n":"郑州烟草研究院"},{"c":"86213","n":"中国舰船研究院(郑州机电工程研究所)"},{"c":"86214","n":"中国舰船研究院(洛阳船舶材料研究所)"},{"c":"92034","n":"网络空间部队信息工程大学"}],"42":[{"c":"10486","n":"武汉大学"},{"c":"10487","n":"华中科技大学"},{"c":"10488","n":"武汉科技大学"},{"c":"10489","n":"长江大学"},{"c":"10490","n":"武汉工程大学"},{"c":"10491","n":"中国地质大学(武汉)"},{"c":"10495","n":"武汉纺织大学"},{"c":"10496","n":"武汉轻工大学"},{"c":"10497","n":"武汉理工大学"},{"c":"10500","n":"湖北工业大学"},{"c":"10504","n":"华中农业大学"},{"c":"10507","n":"湖北中医药大学"},{"c":"10511","n":"华中师范大学"},{"c":"10512","n":"湖北大学"},{"c":"10513","n":"湖北师范大学"},{"c":"10514","n":"黄冈师范学院"},{"c":"10517","n":"湖北民族大学"},{"c":"10519","n":"湖北文理学院"},{"c":"10520","n":"中南财经政法大学"},{"c":"10522","n":"武汉体育学院"},{"c":"10523","n":"湖北美术学院"},{"c":"10524","n":"中南民族大学"},{"c":"10525","n":"湖北汽车工业学院"},{"c":"10528","n":"湖北工程学院"},{"c":"10920","n":"湖北理工学院"},{"c":"10927","n":"湖北科技学院"},{"c":"10929","n":"湖北医药学院"},{"c":"11072","n":"江汉大学"},{"c":"11075","n":"三峡大学"},{"c":"11524","n":"武汉音乐学院"},{"c":"11600","n":"湖北经济学院"},{"c":"82305","n":"长江科学院"},{"c":"82609","n":"武汉安全环保研究院"},{"c":"82709","n":"机械科学研究总院(武汉材料保护研究所)"},{"c":"82961","n":"中国航空研究院(610所)"},{"c":"83258","n":"航天动力技术研究院(42所)"},{"c":"84011","n":"武汉邮电科学研究院"},{"c":"84506","n":"武汉生物制品研究所"},{"c":"85404","n":"中国地震局地震研究所"},{"c":"86202","n":"中国舰船研究院(武汉数字工程研究所)"},{"c":"86203","n":"中国舰船研究院(中国舰船研究设计中心)"},{"c":"86215","n":"中国舰船研究院(武汉船用电力推进装置研究所)"},{"c":"86216","n":"中国舰船研究院(华中光电技术研究所)"},{"c":"86217","n":"中国舰船研究院(武汉船舶通信研究所)"},{"c":"88701","n":"湖北省社会科学院"},{"c":"89642","n":"中共湖北省委党校"},{"c":"92013","n":"海军工程大学"},{"c":"92023","n":"空军预警学院"},{"c":"92030","n":"火箭军指挥学院"},{"c":"92035","n":"信息支援部队工程大学"}],"43":[{"c":"10530","n":"湘潭大学"},{"c":"10531","n":"吉首大学"},{"c":"10532","n":"湖南大学"},{"c":"10533","n":"中南大学"},{"c":"10534","n":"湖南科技大学"},{"c":"10536","n":"长沙理工大学"},{"c":"10537","n":"湖南农业大学"},{"c":"10538","n":"中南林业科技大学"},{"c":"10541","n":"湖南中医药大学"},{"c":"10542","n":"湖南师范大学"},{"c":"10543","n":"湖南理工大学"},{"c":"10546","n":"衡阳师范学院"},{"c":"10547","n":"邵阳学院"},{"c":"10549","n":"湖南文理学院"},{"c":"10551","n":"湖南科技学院"},{"c":"10553","n":"湖南人文科技学院"},{"c":"10554","n":"湖南工商大学"},{"c":"10555","n":"南华大学"},{"c":"11077","n":"长沙学院"},{"c":"11342","n":"湖南工程学院"},{"c":"11527","n":"湖南城市学院"},{"c":"11532","n":"湖南财政经济学院"},{"c":"11535","n":"湖南工业大学"},{"c":"12034","n":"湖南第一师范学院"},{"c":"82603","n":"长沙矿冶研究院"},{"c":"82925","n":"中国航空研究院(608所)"},{"c":"86404","n":"长沙矿山研究院"},{"c":"88801","n":"湖南省中医药研究院"},{"c":"89643","n":"中共湖南省委党校"},{"c":"92002","n":"国防科技大学"}],"44":[{"c":"10558","n":"中山大学"},{"c":"10559","n":"暨南大学"},{"c":"10560","n":"汕头大学"},{"c":"10561","n":"华南理工大学"},{"c":"10564","n":"华南农业大学"},{"c":"10566","n":"广东海洋大学"},{"c":"10570","n":"广州医科大学"},{"c":"10571","n":"广东医科大学"},{"c":"10572","n":"广州中医药大学"},{"c":"10573","n":"广东药科大学"},{"c":"10574","n":"华南师范大学"},{"c":"10576","n":"韶关学院"},{"c":"10577","n":"惠州学院"},{"c":"10578","n":"韩山师范学院"},{"c":"10579","n":"岭南师范学院"},{"c":"10580","n":"肇庆学院"},{"c":"10582","n":"嘉应学院"},{"c":"10585","n":"广州体育学院"},{"c":"10586","n":"广州美术学院"},{"c":"10587","n":"星海音乐学院"},{"c":"10588","n":"广东技术师范大学"},{"c":"10590","n":"深圳大学"},{"c":"10592","n":"广东财经大学"},{"c":"11078","n":"广州大学"},{"c":"11347","n":"仲恺农业工程学院"},{"c":"11349","n":"五邑大学"},{"c":"11540","n":"广东金融学院"},{"c":"11656","n":"广东石油化工学院"},{"c":"11819","n":"东莞理工学院"},{"c":"11845","n":"广东工业大学"},{"c":"11846","n":"广东外语外贸大学"},{"c":"11847","n":"佛山大学"},{"c":"12121","n":"南方医科大学"},{"c":"14325","n":"南方科技大学"},{"c":"86406","n":"中共广东省委党校"},{"c":"88901","n":"广东省社会科学院"},{"c":"88911","n":"广东省心血管病研究所"}],"45":[{"c":"10593","n":"广西大学"},{"c":"10594","n":"广西科技大学"},{"c":"10595","n":"桂林电子科技大学"},{"c":"10596","n":"桂林理工大学"},{"c":"10598","n":"广西医科大学"},{"c":"10599","n":"右江民族医学院"},{"c":"10600","n":"广西中医药大学"},{"c":"10601","n":"桂林医科大学"},{"c":"10602","n":"广西师范大学"},{"c":"10603","n":"南宁师范大学"},{"c":"10606","n":"玉林师范学院"},{"c":"10607","n":"广西艺术学院"},{"c":"10608","n":"广西民族大学"},{"c":"11548","n":"广西财经学院"},{"c":"11607","n":"北部湾大学"},{"c":"11838","n":"贺州学院"},{"c":"92008","n":"陆军特种作战学院"}],"46":[{"c":"10589","n":"海南大学"},{"c":"11100","n":"海南热带海洋学院"},{"c":"11658","n":"海南师范大学"},{"c":"11810","n":"海南医科大学"},{"c":"13892","n":"三亚学院"}],"50":[{"c":"10611","n":"重庆大学"},{"c":"10617","n":"重庆邮电大学"},{"c":"10618","n":"重庆交通大学"},{"c":"10631","n":"重庆医科大学"},{"c":"10635","n":"西南大学"},{"c":"10637","n":"重庆师范大学"},{"c":"10642","n":"重庆文理学院"},{"c":"10643","n":"重庆三峡科技大学"},{"c":"10647","n":"长江师范学院"},{"c":"10650","n":"四川外国语大学"},{"c":"10652","n":"西南政法大学"},{"c":"10655","n":"四川美术学院"},{"c":"11551","n":"重庆科技大学"},{"c":"11660","n":"重庆理工大学"},{"c":"11799","n":"重庆工商大学"},{"c":"14830","n":"重庆中医药学院"},{"c":"89650","n":"中共重庆市委党校"},{"c":"92011","n":"陆军军医大学"},{"c":"92036","n":"联勤保障部队工程大学"}],"51":[{"c":"10610","n":"四川大学"},{"c":"10613","n":"西南交通大学"},{"c":"10614","n":"电子科技大学"},{"c":"10615","n":"西南石油大学"},{"c":"10616","n":"成都理工大学"},{"c":"10619","n":"西南科技大学"},{"c":"10621","n":"成都信息工程大学"},{"c":"10622","n":"四川轻化工大学"},{"c":"10623","n":"西华大学"},{"c":"10624","n":"中国民用航空飞行学院"},{"c":"10626","n":"四川农业大学"},{"c":"10628","n":"西昌学院"},{"c":"10632","n":"西南医科大学"},{"c":"10633","n":"成都中医药大学"},{"c":"10634","n":"川北医学院"},{"c":"10636","n":"四川师范大学"},{"c":"10638","n":"西华师范大学"},{"c":"10639","n":"绵阳师范学院"},{"c":"10640","n":"内江师范学院"},{"c":"10641","n":"宜宾学院"},{"c":"10649","n":"乐山师范学院"},{"c":"10651","n":"西南财经大学"},{"c":"10653","n":"成都体育学院"},{"c":"10654","n":"四川音乐学院"},{"c":"10656","n":"西南民族大学"},{"c":"11079","n":"成都大学"},{"c":"11360","n":"攀枝花学院"},{"c":"12212","n":"四川警察学院"},{"c":"13705","n":"成都医学院"},{"c":"82802","n":"中国核动力研究设计院"},{"c":"82809","n":"核工业西南物理研究院"},{"c":"82906","n":"中国航空研究院(611所)"},{"c":"82910","n":"中国航空研究院(624所)"},{"c":"83105","n":"中国兵器科学研究院(西南技术物理研究所)"},{"c":"84004","n":"电信科学技术研究院(第五研究所)"},{"c":"89101","n":"四川省社会科学院"},{"c":"89651","n":"中共四川省委党校"}],"52":[{"c":"10657","n":"贵州大学"},{"c":"10660","n":"贵州医科大学"},{"c":"10661","n":"遵义医科大学"},{"c":"10662","n":"贵州中医药大学"},{"c":"10663","n":"贵州师范大学"},{"c":"10664","n":"遵义师范学院"},{"c":"10665","n":"铜仁学院"},{"c":"10670","n":"黔南民族师范学院"},{"c":"10671","n":"贵州财经大学"},{"c":"10672","n":"贵州民族大学"},{"c":"10976","n":"贵阳学院"},{"c":"14223","n":"贵州师范学院"},{"c":"83286","n":"中国航天科工集团第十研究院"}],"53":[{"c":"10673","n":"云南大学"},{"c":"10674","n":"昆明理工大学"},{"c":"10676","n":"云南农业大学"},{"c":"10677","n":"西南林业大学"},{"c":"10678","n":"昆明医科大学"},{"c":"10679","n":"大理大学"},{"c":"10680","n":"云南中医药大学"},{"c":"10681","n":"云南师范大学"},{"c":"10684","n":"曲靖师范学院"},{"c":"10687","n":"红河学院"},{"c":"10689","n":"云南财经大学"},{"c":"10690","n":"云南艺术学院"},{"c":"10691","n":"云南民族大学"},{"c":"11390","n":"玉溪师范学院"},{"c":"11392","n":"云南警官学院"},{"c":"11393","n":"昆明学院"},{"c":"83104","n":"中国兵器科学研究院(昆明物理研究所)"},{"c":"86401","n":"昆明贵金属研究所"}],"54":[{"c":"10693","n":"西藏农牧大学"},{"c":"10694","n":"西藏大学"},{"c":"10695","n":"西藏民族大学"},{"c":"10696","n":"西藏藏医药大学"}],"61":[{"c":"10697","n":"西北大学"},{"c":"10698","n":"西安交通大学"},{"c":"10699","n":"西北工业大学"},{"c":"10700","n":"西安理工大学"},{"c":"10701","n":"西安电子科技大学"},{"c":"10702","n":"西安工业大学"},{"c":"10703","n":"西安建筑科技大学"},{"c":"10704","n":"西安科技大学"},{"c":"10705","n":"西安石油大学"},{"c":"10708","n":"陕西科技大学"},{"c":"10709","n":"西安工程大学"},{"c":"10710","n":"长安大学"},{"c":"10712","n":"西北农林科技大学"},{"c":"10716","n":"陕西中医药大学"},{"c":"10718","n":"陕西师范大学"},{"c":"10719","n":"延安大学"},{"c":"10720","n":"陕西理工大学"},{"c":"10721","n":"宝鸡文理学院"},{"c":"10722","n":"咸阳师范学院"},{"c":"10724","n":"西安外国语大学"},{"c":"10726","n":"西北政法大学"},{"c":"10727","n":"西安体育学院"},{"c":"10728","n":"西安音乐学院"},{"c":"10729","n":"西安美术学院"},{"c":"11080","n":"西安文理学院"},{"c":"11395","n":"榆林大学"},{"c":"11396","n":"商洛学院"},{"c":"11397","n":"安康学院"},{"c":"11560","n":"西安财经大学"},{"c":"11664","n":"西安邮电大学"},{"c":"11840","n":"西安医学院"},{"c":"12715","n":"西京学院"},{"c":"82304","n":"西安热工研究院"},{"c":"82904","n":"中国航空研究院(603所)"},{"c":"82909","n":"中国航空研究院(623所)"},{"c":"82911","n":"中国航空研究院(630所)"},{"c":"82912","n":"中国航空研究院(631所)"},{"c":"83101","n":"中国兵器科学研究院(西安近代化学研究所)"},{"c":"83103","n":"中国兵器科学研究院(西安应用光学研究所)"},{"c":"83109","n":"中国兵器科学研究院(西安机电信息研究所)"},{"c":"83110","n":"中国兵器科学研究院(陕西应用物理化学研究所)"},{"c":"83112","n":"中国兵器科学研究院(陕西青华机电研究所)"},{"c":"83113","n":"中国兵器科学研究院(西安电子工程研究所)"},{"c":"83256","n":"航天动力技术研究院"},{"c":"83269","n":"中国航天科技集团公司第五研究院(504所)"},{"c":"83276","n":"西安微电子技术研究所"},{"c":"84003","n":"电信科学技术研究院(第四研究所)"},{"c":"89661","n":"中共陕西省委党校"},{"c":"92022","n":"空军工程大学"},{"c":"92027","n":"空军军医大学"},{"c":"92031","n":"火箭军工程大学"},{"c":"92038","n":"武警工程大学"},{"c":"92102","n":"西北核技术研究所"}],"62":[{"c":"10730","n":"兰州大学"},{"c":"10731","n":"兰州理工大学"},{"c":"10732","n":"兰州交通大学"},{"c":"10733","n":"甘肃农业大学"},{"c":"10735","n":"甘肃中医药大学"},{"c":"10736","n":"西北师范大学"},{"c":"10737","n":"兰州城市学院"},{"c":"10738","n":"陇东学院"},{"c":"10739","n":"天水师范大学"},{"c":"10740","n":"河西学院"},{"c":"10741","n":"兰州财经大学"},{"c":"10742","n":"西北民族大学"},{"c":"11406","n":"甘肃政法大学"},{"c":"83271","n":"中国航天科技集团公司第五研究院(510所)"},{"c":"83505","n":"化工机械及自动化研究设计院"},{"c":"84507","n":"兰州生物制品研究所"},{"c":"85403","n":"中国地震局兰州地震研究所"}],"63":[{"c":"10743","n":"青海大学"},{"c":"10746","n":"青海师范大学"},{"c":"10748","n":"青海民族大学"}],"64":[{"c":"10749","n":"宁夏大学"},{"c":"10752","n":"宁夏医科大学"},{"c":"10753","n":"宁夏师范大学"},{"c":"11407","n":"北方民族大学"},{"c":"12544","n":"宁夏理工学院"}],"65":[{"c":"10755","n":"新疆大学"},{"c":"10757","n":"塔里木大学"},{"c":"10758","n":"新疆农业大学"},{"c":"10759","n":"石河子大学"},{"c":"10760","n":"新疆医科大学"},{"c":"10762","n":"新疆师范大学"},{"c":"10763","n":"喀什大学"},{"c":"10764","n":"伊犁师范大学"},{"c":"10766","n":"新疆财经大学"},{"c":"10768","n":"新疆艺术学院"},{"c":"10994","n":"新疆工程学院"},{"c":"10997","n":"昌吉学院"}]};
+
+      const DEFAULT_CONFIG = {
+        year: "2027",
+        stage: "directory",
+        province: "",
+        schoolCode: "10001",
+        schoolName: "示例大学",
+        layout: "split",
+        showSerial: true,
+        syncInput: true,
+        name: "林晓明",
+        examNo: "100012027000001",
+        serial: "",
+        regNo: "110199999",
+        remark: "无",
+        notice: NOTICE_PRESETS.official_wait,
+        courses: [
+          { label: "第一门", code: "101", name: "思想政治理论", score: "68" },
+          { label: "第二门", code: "201", name: "英语（一）", score: "64" },
+          { label: "第三门", code: "301", name: "数学（一）", score: "108" },
+          { label: "第四门", code: "408", name: "计算机学科专业基础", score: "112" }
+        ]
+      };
+
+      // 离线兜底 Logo 检测
+      const logoImg = new Image();
+      logoImg.onerror = () => {
+        const el = document.getElementById("pcLogoHome");
+        el.classList.add("fallback-logo");
+        el.innerHTML = '<svg width="24" height="18" viewBox="0 0 36 24"><path d="M18 2L2 9.5L18 17L31 10.9V18H34V9.5L18 2Z" fill="#1887e0"/><path d="M8 14V19C8 21 12.5 22.5 18 22.5C23.5 22.5 28 21 28 19V14L18 18.8L8 14Z" fill="#2b2e33"/></svg><span>研招网</span>';
+      };
+      logoImg.src = "https://t2.chei.com.cn/yz/assets/images/logo-min.png";
+
+      let isReadOnly = false;
+      function cloneDefault() { return JSON.parse(JSON.stringify(DEFAULT_CONFIG)); }
+
+      function normalizeConfig(obj) {
+        const merged = Object.assign(cloneDefault(), obj || {});
+        if (merged.notice === undefined && typeof merged.noticePc === "string") {
+          merged.notice = merged.noticePc;
+        }
+        return merged;
+      }
+
+      function parseShareHash() {
+        try {
+          const h = location.hash || "";
+          if (!h.startsWith("#s=")) return null;
+          const b64 = decodeURIComponent(h.slice(3));
+          const jsonStr = decodeURIComponent(escape(atob(b64)));
+          isReadOnly = true;
+          return normalizeConfig(Object.assign(JSON.parse(jsonStr), { stage: "directory" }));
+        } catch { return null; }
+      }
+
+      function loadConfig() {
+        const shared = parseShareHash();
+        if (shared) return shared;
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return cloneDefault();
+          return normalizeConfig(JSON.parse(raw));
+        } catch { return cloneDefault(); }
+      }
+
+      function saveConfig() {
+        if (isReadOnly) return;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(config)); } catch {}
+      }
+
+      let config = loadConfig();
+      let currentStage = config.stage || "directory";
+      let runtimeSerial = "";
+      let runtimeRegNo = "";
+
+      const $ = (id) => document.getElementById(id);
+
+      function showToast(msg) {
+        const el = $("toastTip");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function randDigits(n) {
+        let s = "";
+        for (let i = 0; i < n; i++) s += Math.floor(Math.random() * 10);
+        return s;
+      }
+
+      function calcTotal(courses) {
+        let sum = 0;
+        for (const c of courses || []) {
+          const n = Number(c.score);
+          if (!Number.isNaN(n) && String(c.score).trim() !== "" && n >= 0) sum += n;
+        }
+        return String(Math.round(sum * 100) / 100);
+      }
+
+      function buildWatermark(text) {
+        const clean = (text || "").trim();
+        if (!clean) return "";
+        const c = document.createElement("canvas");
+        c.width = 220;
+        c.height = 135;
+        const ctx = c.getContext("2d");
+        ctx.translate(110, 67);
+        ctx.rotate((-24 * Math.PI) / 180);
+        ctx.font = '400 15px "PingFang SC","Microsoft YaHei",sans-serif';
+        ctx.fillStyle = "rgba(155,162,170,0.20)";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(clean, 0, 0);
+        return c.toDataURL("image/png");
+      }
+
+      function renderDirectory() {
+        const prov = config.province || "";
+        $("ssList").innerHTML = PROVINCES.map(
+          (p) => `<li class="${p.code === prov ? "selected" : ""}" data-ss="${p.code}">${p.name}</li>`
+        ).join("");
+        if (!prov) {
+          $("dirEmptyBox").classList.remove("hidden");
+          $("dirListWrap").classList.add("hidden");
+          return;
+        }
+        $("dirEmptyBox").classList.add("hidden");
+        $("dirListWrap").classList.remove("hidden");
+
+        const provObj = PROVINCES.find((p) => p.code === prov) || PROVINCES[0];
+        const list = (ALL_SCHOOLS[prov] || []).map((s) => ({ c: s.c, n: s.n, p: prov }));
+
+        const headerRow = `<tr><th width="25%"><span class="title-highlight">${escapeHtml(provObj.name)}</span>成绩查询</th><th width="25%"></th><th width="25%"></th><th width="25%"></th></tr>`;
+        if (list.length === 0) {
+          $("schTableBody").innerHTML = headerRow + `<tr><td colspan="4" style="text-align:center;color:#999;">查询无结果</td></tr>`;
+          return;
+        }
+        const rows = [headerRow];
+        for (let i = 0; i < list.length; i += 4) {
+          let tds = "";
+          for (let j = 0; j < 4; j++) {
+            const item = list[i + j];
+            if (item) {
+              tds += `<td><a data-code="${escapeHtml(item.c)}" data-name="${escapeHtml(item.n)}" data-prov="${item.p}">(${escapeHtml(item.c)})${escapeHtml(item.n)}</a></td>`;
+            } else {
+              tds += `<td></td>`;
+            }
+          }
+          rows.push(`<tr>${tds}</tr>`);
+        }
+        $("schTableBody").innerHTML = rows.join("");
+      }
+
+      function matchNoticePreset(text) {
+        const v = String(text ?? "").trim();
+        for (const [k, presetText] of Object.entries(NOTICE_PRESETS)) {
+          if (v === presetText.trim()) return k;
+        }
+        return "custom";
+      }
+
+      function formatMobileNotice(text) {
+        const clean = String(text || "").trim();
+        if (!clean) return "";
+        return /^招生单位说明[：:]/.test(clean) ? clean : `招生单位说明：${clean}`;
+      }
+
+      function renderResult() {
+        const y = (config.year || "2027").trim();
+        $("bannerTitle").textContent = `${y}年部分考生初试成绩查询`;
+        $("queryHeaderTitle").textContent = `${y}年部分考生初试成绩查询`;
+        $("footerYear").textContent = y;
+        $("queryUnitDisplay").textContent = `(${config.schoolCode || "10001"})${config.schoolName || "示例大学"}`;
+
+        const noticeText = String(config.notice || "").trim();
+        const hasNotice = noticeText.length > 0;
+        $("pcTopNoticeText").textContent = noticeText;
+        $("pcSideNoticeText").textContent = noticeText;
+        $("mobileNotice").textContent = formatMobileNotice(noticeText);
+        $("mobileNotice").classList.toggle("hidden", currentStage !== "result" || !hasNotice);
+
+        $("stageResult").classList.toggle("mode-top", config.layout === "top");
+        $("stageResult").classList.toggle("no-notice", !hasNotice);
+        const wm = buildWatermark(config.schoolName);
+        $("watermarkBox").style.backgroundImage = wm ? `url("${wm}")` : "none";
+
+        const serial = (config.serial || "").trim() || runtimeSerial || (runtimeSerial = "0128" + randDigits(14));
+        const regNo = (config.regNo || "").trim() || runtimeRegNo || (runtimeRegNo = randDigits(9));
+        const total = calcTotal(config.courses);
+
+        const colon = '<span class="pc-colon">：</span>';
+        const rows = [];
+        if (config.showSerial) {
+          rows.push(`<tr><td class="cjxx-info-title">查询流水号${colon}</td><td class="cjxx-info-content">${escapeHtml(serial)}</td></tr>`);
+        }
+        rows.push(`<tr><td class="cjxx-info-title">姓名${colon}</td><td class="cjxx-info-content">${escapeHtml(config.name)}</td></tr>`);
+        rows.push(`<tr><td class="cjxx-info-title">报名号${colon}</td><td class="cjxx-info-content">${escapeHtml(regNo)}</td></tr>`);
+        rows.push(`<tr><td class="cjxx-info-title">准考证号${colon}</td><td class="cjxx-info-content">${escapeHtml(config.examNo)}</td></tr>`);
+        rows.push(`<tr class="cjxx-info-cut"><td colspan="2"></td></tr>`);
+        rows.push(`<tr><td class="cjxx-info-title">总分${colon}</td><td class="cjxx-info-content">${escapeHtml(total)}</td></tr>`);
+        (config.courses || []).forEach((c) => {
+          const pre = c.code ? `(${c.code})` : "";
+          rows.push(`<tr><td class="cjxx-info-title">${escapeHtml(c.label || "科目")}${colon}</td><td class="cjxx-info-content">${escapeHtml(pre + c.name)}：${escapeHtml(c.score)}</td></tr>`);
+        });
+        rows.push(`<tr class="cjxx-info-cut"><td colspan="2"></td></tr>`);
+        rows.push(`<tr><td class="cjxx-info-title">备注${colon}</td><td class="cjxx-info-content">${escapeHtml(config.remark || "无")}</td></tr>`);
+
+        $("scoreTbody").innerHTML = rows.join("");
+      }
+
+      function clearQueryForm() {
+        $("inpXm").value = "";
+        $("inpZjhm").value = "";
+        $("inpKsbh").value = "";
+        ["rowXm", "rowZjhm", "rowKsbh"].forEach((id) => $(id).classList.remove("has-error"));
+      }
+
+      function goStage(stage) {
+        currentStage = stage;
+        const hasNotice = String(config.notice || "").trim().length > 0;
+        $("stageDirectory").classList.toggle("hidden", stage !== "directory");
+        $("stageQuery").classList.toggle("hidden", stage !== "query");
+        $("stageResult").classList.toggle("hidden", stage !== "result");
+        $("mobileNotice").classList.toggle("hidden", stage !== "result" || !hasNotice);
+        if (stage === "query") clearQueryForm();
+        window.scrollTo(0, 0);
+      }
+
+      document.querySelectorAll("[data-stage]").forEach((el) => {
+        el.addEventListener("click", () => {
+          renderDirectory();
+          goStage(el.dataset.stage);
+        });
+      });
+
+      $("pcLogoHome").addEventListener("click", () => {
+        renderDirectory();
+        goStage("directory");
+      });
+
+      $("ssList").addEventListener("click", (e) => {
+        const li = e.target.closest("li");
+        if (!li) return;
+        config.province = li.dataset.ss;
+        saveConfig();
+        renderDirectory();
+      });
+
+      $("schTableBody").addEventListener("click", (e) => {
+        const a = e.target.closest("a");
+        if (!a) return;
+        config.schoolCode = a.dataset.code;
+        config.schoolName = a.dataset.name;
+        config.province = a.dataset.prov;
+        saveConfig();
+        renderResult();
+        goStage("query");
+      });
+
+      ["inpXm", "inpZjhm", "inpKsbh"].forEach((id, idx) => {
+        const rowIds = ["rowXm", "rowZjhm", "rowKsbh"];
+        $(id).addEventListener("input", () => $(rowIds[idx]).classList.remove("has-error"));
+      });
+
+      $("forgetLink").addEventListener("click", () => {
+        showToast("可通过学信网账号登录找回准考证号");
+      });
+
+      $("queryForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const xm = $("inpXm").value.trim();
+        const zjhm = $("inpZjhm").value.trim();
+        const ksbh = $("inpKsbh").value.trim();
+        let bad = false;
+        if (!xm) { $("rowXm").classList.add("has-error"); bad = true; }
+        if (!zjhm) { $("rowZjhm").classList.add("has-error"); bad = true; }
+        if (!ksbh) { $("rowKsbh").classList.add("has-error"); bad = true; }
+        if (bad) return;
+
+        if (config.syncInput) {
+          config.name = xm;
+          config.examNo = ksbh;
+          saveConfig();
+        }
+        runtimeSerial = "0128" + randDigits(14);
+        if (!(config.regNo || "").trim()) runtimeRegNo = randDigits(9);
+        renderResult();
+
+        $("loadingMask").classList.add("show");
+        setTimeout(() => {
+          $("loadingMask").classList.remove("show");
+          goStage("result");
+        }, 400);
+      });
+
+      $("btnResBack").addEventListener("click", () => goStage("query"));
+
+      // ================= 配置弹窗 =================
+      function renderCourseEditor() {
+        $("courseListBox").innerHTML = (config.courses || [])
+          .map(
+            (c, idx) => `
+          <div class="course-row" data-idx="${idx}">
+            <input data-k="label" value="${escapeHtml(c.label)}" placeholder="第X门" />
+            <input data-k="code" value="${escapeHtml(c.code)}" placeholder="代码" />
+            <input data-k="name" value="${escapeHtml(c.name)}" placeholder="科目名称" />
+            <input data-k="score" value="${escapeHtml(c.score)}" placeholder="分数" />
+            <button type="button" data-del="${idx}">×</button>
+          </div>`
+          )
+          .join("");
+        $("cfgTotalPreview").textContent = calcTotal(config.courses);
+        $("cfgCountPreview").textContent = `共 ${(config.courses || []).length} 门`;
+      }
+
+      function fillModal() {
+        $("cfgYear").value = config.year || "2027";
+        $("cfgStage").value = currentStage;
+        $("cfgSchoolCode").value = config.schoolCode || "";
+        $("cfgSchoolName").value = config.schoolName || "";
+        $("cfgLayout").value = config.layout || "split";
+        $("cfgRemark").value = config.remark || "无";
+        $("cfgName").value = config.name || "";
+        $("cfgExamNo").value = config.examNo || "";
+        $("cfgSerial").value = config.serial || "";
+        $("cfgRegNo").value = config.regNo || "";
+        $("cfgShowSerial").checked = Boolean(config.showSerial);
+        $("cfgSyncInput").checked = Boolean(config.syncInput);
+        $("cfgNotice").value = config.notice || "";
+        $("cfgNoticePreset").value = matchNoticePreset(config.notice);
+        renderCourseEditor();
+      }
+
+      function syncFromModal() {
+        config.year = $("cfgYear").value.trim() || "2027";
+        config.stage = $("cfgStage").value;
+        config.schoolCode = $("cfgSchoolCode").value.trim();
+        config.schoolName = $("cfgSchoolName").value.trim();
+        config.layout = $("cfgLayout").value;
+        config.remark = $("cfgRemark").value.trim();
+        config.name = $("cfgName").value.trim();
+        config.examNo = $("cfgExamNo").value.trim();
+        config.serial = $("cfgSerial").value.trim();
+        config.regNo = $("cfgRegNo").value.trim();
+        config.showSerial = $("cfgShowSerial").checked;
+        config.syncInput = $("cfgSyncInput").checked;
+        config.notice = $("cfgNotice").value;
+        $("cfgNoticePreset").value = matchNoticePreset(config.notice);
+        saveConfig();
+        renderDirectory();
+        renderResult();
+        if (config.stage !== currentStage) goStage(config.stage);
+      }
+
+      $("cfgNoticePreset").addEventListener("change", () => {
+        const key = $("cfgNoticePreset").value;
+        if (key !== "custom" && Object.prototype.hasOwnProperty.call(NOTICE_PRESETS, key)) {
+          $("cfgNotice").value = NOTICE_PRESETS[key];
+          syncFromModal();
+        }
+      });
+
+      ["cfgYear", "cfgStage", "cfgSchoolCode", "cfgSchoolName", "cfgLayout", "cfgRemark", "cfgName", "cfgExamNo", "cfgSerial", "cfgRegNo", "cfgShowSerial", "cfgSyncInput", "cfgNotice"].forEach((id) => {
+        $(id).addEventListener("input", syncFromModal);
+        $(id).addEventListener("change", syncFromModal);
+      });
+
+      $("courseListBox").addEventListener("input", (e) => {
+        const row = e.target.closest(".course-row");
+        if (!row) return;
+        const idx = Number(row.dataset.idx);
+        const key = e.target.dataset.k;
+        if (config.courses[idx] && key) {
+          config.courses[idx][key] = e.target.value;
+          $("cfgTotalPreview").textContent = calcTotal(config.courses);
+          saveConfig();
+          renderResult();
+        }
+      });
+
+      $("courseListBox").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-del]");
+        if (!btn) return;
+        config.courses.splice(Number(btn.dataset.del), 1);
+        saveConfig();
+        renderCourseEditor();
+        renderResult();
+      });
+
+      $("btnAddCourse").addEventListener("click", () => {
+        const n = config.courses.length + 1;
+        config.courses.push({ label: `第${n}门`, code: "", name: "", score: "0" });
+        saveConfig();
+        renderCourseEditor();
+        renderResult();
+      });
+
+      function openModal() {
+        if (isReadOnly) return;
+        fillModal();
+        $("configModal").classList.add("open");
+      }
+      function closeModal() { $("configModal").classList.remove("open"); }
+
+      document.addEventListener("keydown", (e) => {
+        if ((e.shiftKey && e.key.toLowerCase() === "l") || ((e.ctrlKey || e.altKey) && e.key.toLowerCase() === "e")) {
+          if (document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && e.shiftKey) return;
+          e.preventDefault();
+          $("configModal").classList.contains("open") ? closeModal() : openModal();
+        } else if (e.key === "Escape") {
+          closeModal();
+        }
+      });
+
+      let lastTap = 0;
+      $("bannerTrigger").addEventListener("click", () => {
+        const now = Date.now();
+        if (now - lastTap < 450) { lastTap = 0; openModal(); } else { lastTap = now; }
+      });
+      $("pcUserTrigger").addEventListener("click", openModal);
+      $("mobileUserTrigger").addEventListener("click", openModal);
+      $("btnCloseModal").addEventListener("click", closeModal);
+      $("btnDoneModal").addEventListener("click", closeModal);
+      $("configModal").addEventListener("click", (e) => { if (e.target === $("configModal")) closeModal(); });
+
+      $("btnResetCfg").addEventListener("click", () => {
+        config = cloneDefault();
+        try { localStorage.removeItem(STORAGE_KEY); } catch {}
+        fillModal();
+        renderDirectory();
+        renderResult();
+        goStage(config.stage);
+        showToast("已恢复默认示例数据");
+      });
+
+      function wrapCanvasText(ctx, text, maxWidth) {
+        const out = [];
+        for (const para of String(text || "").split(/\r?\n/)) {
+          if (!para) { out.push(""); continue; }
+          let line = "";
+          for (const ch of para) {
+            if (ctx.measureText(line + ch).width > maxWidth && line) {
+              out.push(line);
+              line = ch;
+            } else {
+              line += ch;
+            }
+          }
+          if (line) out.push(line);
+        }
+        return out;
+      }
+
+      $("btnExportPng").addEventListener("click", () => {
+        const serial = (config.serial || "").trim() || runtimeSerial || "0128" + randDigits(14);
+        const regNo = (config.regNo || "").trim() || runtimeRegNo || randDigits(9);
+        const noticeText = String(config.notice || "").trim();
+        const hasNotice = noticeText.length > 0;
+        const lines = [];
+        if (config.showSerial) lines.push(["查询流水号：", serial]);
+        lines.push(["姓名：", config.name], ["报名号：", regNo], ["准考证号：", config.examNo], ["", ""], ["总分：", calcTotal(config.courses)]);
+        (config.courses || []).forEach((co) => lines.push([`${co.label || "科目"}：`, `${co.code ? `(${co.code})` : ""}${co.name}：${co.score}`]));
+        lines.push(["", ""], ["备注：", config.remark || "无"]);
+
+        const measureCanvas = document.createElement("canvas");
+        const mctx = measureCanvas.getContext("2d");
+        mctx.font = '400 13.5px "PingFang SC","Microsoft YaHei",sans-serif';
+        const noticeLines = hasNotice ? wrapCanvasText(mctx, noticeText, 240) : [];
+        const noticeBoxH = hasNotice ? 68 + noticeLines.length * 23 : 0;
+
+        let rowsH = 0;
+        for (const [k, v] of lines) rowsH += (!k && !v) ? 14 : 36;
+        const cardInnerH = Math.max(rowsH + 72, noticeBoxH + 40);
+        const W = 1120;
+        const boxTop = 148;
+        const boxH = Math.max(410, cardInnerH + 64);
+        const H = boxTop + boxH + 74;
+
+        const c = document.createElement("canvas");
+        c.width = W; c.height = H;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "#1887e0";
+        ctx.fillRect(0, 0, W, 118);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = 'bold 30px "PingFang SC","Microsoft YaHei",sans-serif';
+        ctx.textAlign = "center";
+        ctx.fillText(`${config.year || "2027"}年部分考生初试成绩查询`, W / 2, 58);
+        ctx.fillStyle = "rgba(255,255,255,0.82)";
+        ctx.font = '400 14.5px "PingFang SC","Microsoft YaHei",sans-serif';
+        ctx.fillText("本系统所有数据均为招生单位提供，招生单位对查询结果负责解释。", W / 2, 92);
+
+        // 成绩单主体外框与动态水印
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(60, boxTop, W - 120, boxH);
+        ctx.clip();
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(60, boxTop, W - 120, boxH);
+        const wmText = (config.schoolName || "").trim();
+        if (wmText) {
+          ctx.font = '400 15px "PingFang SC","Microsoft YaHei",sans-serif';
+          ctx.fillStyle = "rgba(155,162,170,0.20)";
+          ctx.textAlign = "center";
+          for (let y = boxTop + 40; y < boxTop + boxH + 60; y += 135) {
+            for (let x = 110; x < W - 60; x += 220) {
+              ctx.save(); ctx.translate(x, y); ctx.rotate((-24 * Math.PI) / 180); ctx.fillText(wmText, 0, 0); ctx.restore();
+            }
+          }
+        }
+        ctx.restore();
+        ctx.strokeStyle = "#e5e5e5";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(60.5, boxTop + 0.5, W - 121, boxH - 1);
+
+        const labelX = hasNotice ? 440 : 500;
+        let cy = boxTop + 54;
+        for (const [k, v] of lines) {
+          if (!k && !v) { cy += 14; continue; }
+          ctx.font = '400 14.5px "PingFang SC","Microsoft YaHei",sans-serif';
+          ctx.fillStyle = "#999999";
+          ctx.textAlign = "right";
+          ctx.fillText(k, labelX, cy);
+          ctx.fillStyle = "#2b2e33";
+          ctx.textAlign = "left";
+          ctx.fillText(String(v || ""), labelX + 12, cy);
+          cy += 36;
+        }
+
+        if (hasNotice) {
+          const nx = W - 60 - 68 - 290;
+          const ny = boxTop + 40;
+          ctx.fillStyle = "#f7f9fa";
+          ctx.fillRect(nx, ny, 290, noticeBoxH);
+          ctx.fillStyle = "#666666";
+          ctx.font = '400 16px "PingFang SC","Microsoft YaHei",sans-serif';
+          ctx.textAlign = "left";
+          ctx.fillText("招生单位说明", nx + 24, ny + 38);
+          ctx.font = '400 13.5px "PingFang SC","Microsoft YaHei",sans-serif';
+          let ly = ny + 68;
+          for (const line of noticeLines) {
+            ctx.fillText(line, nx + 24, ly);
+            ly += 23;
+          }
+        }
+
+        ctx.fillStyle = "#999999";
+        ctx.font = '400 13px "PingFang SC","Microsoft YaHei",sans-serif';
+        ctx.textAlign = "left";
+        ctx.fillText("注：若查询的成绩为负值，表示有缺考、违纪等情况。若仍对查询结果有疑问，请咨询相应的招生单位。", 60, boxTop + boxH + 34);
+
+        const a = document.createElement("a");
+        a.download = `${config.year || "2027"}初试成绩查询.png`;
+        a.href = c.toDataURL("image/png");
+        a.click();
+        showToast("已导出成绩单图片");
+      });
+
+      $("btnCopyShare").addEventListener("click", () => {
+        if (location.protocol === "file:") {
+          showToast("当前为本地文件，部署到网页（如 GitHub Pages）后再复制分享链接");
+          return;
+        }
+        try {
+          const payload = btoa(unescape(encodeURIComponent(JSON.stringify(config))));
+          const url = `${location.href.split("#")[0]}#s=${encodeURIComponent(payload)}`;
+          navigator.clipboard.writeText(url).then(
+            () => showToast("只读分享链接已复制（打开后锁定不可编辑）"),
+            () => prompt("请复制只读分享链接：", url)
+          );
+        } catch { showToast("生成分享链接失败，请刷新重试"); }
+      });
+
+      renderDirectory();
+      renderResult();
+      goStage(currentStage);
+    })();
+  </script>
+</body>
+</html>

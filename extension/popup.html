@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>研招网本地演示配置</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 360px;
+      padding: 14px 16px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      color: #2b2e33;
+      background: #ffffff;
+    }
+    .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #eceef0;
+    }
+    .head h3 { font-size: 14px; font-weight: 600; }
+    .switch-wrap { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #1887e0; cursor: pointer; }
+    .tip {
+      background: #f4f8fd;
+      border: 1px solid #d9e8fb;
+      color: #355a85;
+      font-size: 11.5px;
+      padding: 7px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .fg { margin-bottom: 9px; }
+    .fg label { display: block; font-size: 11.5px; color: #65696e; margin-bottom: 3px; }
+    .fg input, .fg textarea, .fg select {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #d5d9df;
+      border-radius: 4px;
+      font-size: 12.5px;
+      outline: none;
+      background: #fff;
+      font-family: inherit;
+    }
+    .fg input:focus, .fg textarea:focus, .fg select:focus { border-color: #1887e0; }
+    .chk-row { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #444; margin: 4px 0 9px; cursor: pointer; }
+    .sub-row { display: grid; grid-template-columns: 54px 1fr 54px; gap: 5px; margin-bottom: 6px; }
+    .actions { display: flex; gap: 8px; margin-top: 10px; }
+    .btn {
+      flex: 1;
+      height: 34px;
+      border: none;
+      border-radius: 4px;
+      background: #1887e0;
+      color: #fff;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn:hover { background: #2094f0; }
+    .btn-ghost { background: #fff; color: #555; border: 1px solid #d5d9df; }
+    .status { font-size: 12px; color: #2ba471; text-align: center; margin-top: 8px; min-height: 16px; }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <h3>研招网真网址本地演示</h3>
+    <label class="switch-wrap">
+      <input type="checkbox" id="enabled" />
+      <span>启用接管</span>
+    </label>
+  </div>
+  <div class="tip">
+    启用后，在真实研招网 <strong>yz.chsi.com.cn/apply/cjcx/</strong> 点击任意高校即可在<strong>真网址</strong>下弹出模拟查分与定制成绩单；关闭即恢复原网页。
+  </div>
+
+  <div class="grid2">
+    <div class="fg"><label>姓名</label><input id="name" /></div>
+    <div class="fg"><label>水印大学（留空跟随所选校）</label><input id="school" placeholder="自动跟随点击院校" /></div>
+  </div>
+  <div class="grid2">
+    <div class="fg"><label>报名号（留空随机）</label><input id="regNo" /></div>
+    <div class="fg"><label>准考证号（15位）</label><input id="examNo" /></div>
+  </div>
+  <div class="grid2">
+    <div class="fg"><label>备注</label><input id="remark" placeholder="无" /></div>
+    <div class="fg" style="display:flex;align-items:flex-end;">
+      <label class="chk-row" style="margin-bottom:6px;"><input type="checkbox" id="showSerial" /> 显示查询流水号</label>
+    </div>
+  </div>
+  <div class="fg">
+    <label>四门科目（代码 / 名称 / 分数，自动求和）</label>
+    <div class="sub-row"><input id="c1c" /><input id="c1n" /><input id="c1s" /></div>
+    <div class="sub-row"><input id="c2c" /><input id="c2n" /><input id="c2s" /></div>
+    <div class="sub-row"><input id="c3c" /><input id="c3n" /><input id="c3s" /></div>
+    <div class="sub-row"><input id="c4c" /><input id="c4n" /><input id="c4s" /></div>
+  </div>
+  <div class="fg">
+    <label>招生单位说明模板（留空则隐藏说明卡）</label>
+    <select id="noticePreset" style="margin-bottom:6px;">
+      <option value="official_wait">官方复试部署公告（2027 通用）</option>
+      <option value="no_paper">极简纸质单声明（不发放书面成绩单）</option>
+      <option value="three_points">三点标准版（不查排名 + 复核范围）</option>
+      <option value="none_word">简写“无”</option>
+      <option value="empty_hide">留空隐藏</option>
+      <option value="custom">自定义文案</option>
+    </select>
+    <textarea id="notice" rows="3" placeholder="留空则不显示右侧招生单位说明卡片"></textarea>
+  </div>
+  <div class="actions">
+    <button class="btn btn-ghost" id="btnReset">恢复默认</button>
+    <button class="btn" id="btnSave">保存配置</button>
+  </div>
+  <div class="status" id="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
