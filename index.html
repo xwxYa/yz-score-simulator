@@ -1094,6 +1094,25 @@
         return s;
       }
 
+      function pad2(n) { return String(n).padStart(2, "0"); }
+
+      function makeSerial() {
+        const d = new Date();
+        return (
+          pad2(d.getMonth() + 1) +
+          pad2(d.getDate()) +
+          pad2(d.getHours()) +
+          pad2(d.getMinutes()) +
+          pad2(d.getSeconds()) +
+          randDigits(8)
+        );
+      }
+
+      function makeRegNo() {
+        const prov = PROVINCES[Math.floor(Math.random() * PROVINCES.length)].code;
+        return prov + randDigits(7);
+      }
+
       function calcTotal(courses) {
         let sum = 0;
         for (const c of courses || []) {
@@ -1190,8 +1209,8 @@
         const wm = buildWatermark(config.schoolName);
         $("watermarkBox").style.backgroundImage = wm ? `url("${wm}")` : "none";
 
-        const serial = (config.serial || "").trim() || runtimeSerial || (runtimeSerial = "0128" + randDigits(14));
-        const regNo = (config.regNo || "").trim() || runtimeRegNo || (runtimeRegNo = randDigits(9));
+        const serial = (config.serial || "").trim() || runtimeSerial || (runtimeSerial = makeSerial());
+        const regNo = (config.regNo || "").trim() || runtimeRegNo || (runtimeRegNo = makeRegNo());
         const total = calcTotal(config.courses);
 
         const colon = '<span class="pc-colon">：</span>';
@@ -1288,8 +1307,8 @@
           config.examNo = ksbh;
           saveConfig();
         }
-        runtimeSerial = "0128" + randDigits(14);
-        if (!(config.regNo || "").trim()) runtimeRegNo = randDigits(9);
+        runtimeSerial = makeSerial();
+        if (!(config.regNo || "").trim()) runtimeRegNo = makeRegNo();
         renderResult();
 
         $("loadingMask").classList.add("show");
@@ -1458,8 +1477,8 @@
       }
 
       $("btnExportPng").addEventListener("click", () => {
-        const serial = (config.serial || "").trim() || runtimeSerial || "0128" + randDigits(14);
-        const regNo = (config.regNo || "").trim() || runtimeRegNo || randDigits(9);
+        const serial = (config.serial || "").trim() || runtimeSerial || makeSerial();
+        const regNo = (config.regNo || "").trim() || runtimeRegNo || makeRegNo();
         const noticeText = String(config.notice || "").trim();
         const hasNotice = noticeText.length > 0;
         const lines = [];

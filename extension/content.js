@@ -56,10 +56,35 @@
       .replace(/"/g, "&quot;");
   }
 
+  const PROV_CODES = [
+    "11","12","13","14","15","21","22","23","31","32","33","34","35","36","37",
+    "41","42","43","44","45","46","50","51","52","53","54","61","62","63","64","65"
+  ];
+
   function randDigits(n) {
     let out = "";
     for (let i = 0; i < n; i++) out += Math.floor(Math.random() * 10);
     return out;
+  }
+
+  function pad2(n) {
+    return String(n).padStart(2, "0");
+  }
+
+  function makeSerial() {
+    const d = new Date();
+    return (
+      pad2(d.getMonth() + 1) +
+      pad2(d.getDate()) +
+      pad2(d.getHours()) +
+      pad2(d.getMinutes()) +
+      pad2(d.getSeconds()) +
+      randDigits(8)
+    );
+  }
+
+  function makeRegNo() {
+    return PROV_CODES[Math.floor(Math.random() * PROV_CODES.length)] + randDigits(7);
   }
 
   function makeWatermark(text) {
@@ -189,8 +214,8 @@
   function renderOfficialResult(schoolName, inputName, inputExamNo) {
     const wm = makeWatermark(schoolName);
     const total = calcTotal(cfg.courses);
-    const serial = "0128" + randDigits(14);
-    const regNo = (cfg.regNo || "").trim() || randDigits(9);
+    const serial = makeSerial();
+    const regNo = (cfg.regNo || "").trim() || makeRegNo();
     const showName = inputName || cfg.name;
     const showExamNo = inputExamNo || cfg.examNo;
     const noticeText = String(cfg.notice || "").trim();
